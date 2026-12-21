@@ -1,0 +1,324 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.9in,headheight=14pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\numberwithin{equation}{section}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\usepackage[table]{xcolor}
+\definecolor{mathPrimary}{RGB}{17,58,107}
+\definecolor{mathAccent}{RGB}{24,116,165}
+\definecolor{mathSlate}{RGB}{65,78,94}
+\definecolor{mathBg}{RGB}{243,247,251}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+\newtcolorbox{thmbox}[1][Notation Convention]{
+  colback=mathBg,
+  colframe=mathPrimary,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small,
+  title={#1},
+  breakable
+}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{mathPrimary}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\large\bfseries\color{mathAccent}}{\thesubsection}{0.6em}{}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{mathSlate}\textit{Project Kallisto (\texttt{FORM-01}) — Monograph III: Foundations}}
+\fancyhead[R]{\small\color{mathSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\addbibresource{referencias.bib}
+
+\usepackage{csquotes}
+\usepackage[hidelinks,colorlinks=true,linkcolor=mathPrimary,citecolor=mathAccent,urlcolor=mathAccent]{hyperref}
+
+\hypersetup{
+  pdftitle={Project Kallisto (FORM-01): Mathematical, Statistical and Economic Foundations},
+  pdfauthor={Claudio Cesar Cabrera Young},
+  pdfsubject={UMF Formalism, KKT Water-Filling, CAVE Concavity, Tobit EM, Efficient Frontier, Partial Identification, OPE}
+}
+
+\DeclareRobustCommand{\code}[1]{\begingroup\small\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \singlespacing
+    \centering
+    \vspace*{0.5cm}
+    {\small\bfseries\color{mathAccent} STOCHASTIC OPTIMIZATION ARCHITECTURE SERIES $\cdot$ MONOGRAPH III OF III\par}
+    \vspace{0.3cm}
+    {\LARGE\bfseries\color{mathPrimary} Mathematical, Statistical, and Economic Foundations of Project Kallisto (\texttt{FORM-01})\par}
+    \vspace{0.25cm}
+    {\large\bfseries UMF Formulation, Ten Formal Theorems with Complete Proofs, Parity-First Evaluation \& Efficient Frontier Formalism, and Code Traceability\par}
+    \vspace{0.6cm}
+
+    \begin{tabular}{rl}
+        \textbf{Author:} & Claudio C\'esar Cabrera Young \\
+        \textbf{System:} & \code{kallisto\_flash\_pricing} (self-contained vendored \code{\_kernels/}, 37 modules) \\
+        \textbf{Date:} & December 2026 \\
+    \end{tabular}
+
+    \vspace{0.9cm}
+    \begin{thmbox}[Notation Convention]
+    \small
+    Every symbol carries a unique meaning across Monographs~I--III: $t \in \{0,\dots,23\}$ indexes macro hours; $\tau \in \{1,\dots,3600\}$ indexes intra-hour clock ticks; $n \in \{1,\dots,N_t\}$ indexes discrete customer arrivals within hour $t$; $z \in \{0,\dots,5\}$ indexes logical nodes ($z=0$ national pool, $z=1,\dots,5$ regional hubs); $g \in \{0,\dots,4\}$ indexes physical geodesic clusters; $i \in \mathcal{I}$ indexes Hero SKUs; $d_{t,i} \in \mathcal{D}$ denotes discrete markdown depth; $r_{t,i} > 0$ denotes behavioral reference price; $R_{t,z,i}$ denotes physical on-hand stock ($R_{t,z,i}^{\mathrm{end}}$ post-sales ending stock); $w_z > 0$ denotes priority weight protecting zone $z$ from cuts; $u_{h,z,i} \in (0,1)$ denotes CRN quantile draws; $b_k, v_k, \mathcal{J}$ denote CAVE breakpoints, slopes, and smoothing interval (distinct from $u, \nu, Q$); $\eta_{\mathrm{ref}}$ denotes anchor smoothing weight (distinct from SafeBayes rate $\eta_{\mathrm{sb}}$); $\lambda_{\mathrm{loss}}$ denotes Prospect-Theory loss aversion (distinct from Poisson rate $\mu_{t,z,i}$ and Lagrangian guardrail weights $\lambda_{\mathrm{overhang}}, \lambda_{\mathrm{brand}}$).
+    \end{thmbox}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\newpage
+
+\section{Two-Timescale UMF State Space and Transition Model}
+
+Following \textcite{Powell2022}, let $(\Omega, \mathcal{F}, \{\mathcal{F}_t\}_{t=0}^{T}, \mathbb{P})$ be a filtered probability space with campaign horizon $T = 24$. At macro epoch $(t, \tau = 0)$, the pre-decision Markov state is $S_t = (R_t, I_t, B_t)$, where $R_t = \{(R_{t,z,i}^{\mathrm{oh}}, R_{t,z,i}^{\mathrm{alloc}})\}_{z \in \{0..5\}, i \in \mathcal{I}}$ tracks physical on-hand and soft-hold units, $I_t = (t, P^0, c, d_{t-1}, r_t, p_t^{\mathrm{comp}}, \psi_t)$ collects deterministic catalog and market-anchor variables, and $B_t$ stores epistemic posterior parameters (Poisson intensities, elasticities, Beta fallback posteriors, and SMC effective sample size).
+
+The feasible macro action set $\mathcal{X}(S_t)$ consists of pairs $x_t = (d_t, q_t)$ satisfying discrete monotonicity $d_{t,i} \in \mathcal{D} = \{0.0, 0.1, 0.2, 0.3, 0.4\}$, $d_{t,i} \ge d_{t-1,i}$, $d_{t,i} - d_{t-1,i} \le \Delta d_{\max} = 0.20$, margin-shield filtering $\mathcal{D}_{\mathrm{safe}}(d_{t-1,i}, P_i^0, c_i)$, and integer pool transfer requests $q_{t,z,i} \in \Z_{\ge 0}$. The decision transition $S_t^x = S^{M,x}(S_t, x_t)$ executes KKT priority-weighted Hamilton water-filling before exogenous shock $W_{t+1}$ is realized.
+
+\section{Ten Formal Theorems and Propositions with Proofs}
+
+\begin{theorem}[Margin-Safe Monotonic Markdown Feasibility \& Finite Termination]
+\label{thm:mono}
+Given initial markdown $d_{-1,i} = 0$, discrete grid $\mathcal{D} = \{0.0, 0.1, 0.2, 0.3, 0.4\}$, step limit $\Delta d_{\max} = 0.20$, and local-zone unclamped unit margin $m_i(d) = (1 - \gamma_{\mathrm{ret}})\,\mathrm{round}(P_i^0(1-d), 2) - c_i - c_1^{\mathrm{pick}} - c_1^{\mathrm{ship}}$, define the margin-safe feasible set
+\[\mathcal{D}_{\mathrm{safe}}(d_{t-1,i}) = \{d_{t-1,i}\} \cup \{d \in \mathcal{D} : d > d_{t-1,i},\; d - d_{t-1,i} \le \Delta d_{\max},\; m_i(d) \ge m_{\min}\}.\]
+Every feasible trajectory $\{d_{t,i}\}_{t=0}^{23}$ is non-decreasing, non-empty at every epoch, never introduces a new negative-margin markdown tier, and experiences at most four strict price reductions.
+\end{theorem}
+\begin{proof}
+The identity choice $d_{t,i} = d_{t-1,i}$ is retained explicitly in $\mathcal{D}_{\mathrm{safe}}(d_{t-1,i})$, guaranteeing non-emptiness even if an already-committed tier violates $m_{\min}$. Every strict transition satisfies $d_{t,i} > d_{t-1,i}$ and $m_i(d_{t,i}) \ge m_{\min}$, so no new sub-floor tier is ever entered. Moreover, adjacent tiers in $\mathcal{D}$ differ by at least $0.10$, hence $0.10 \cdot N_{\mathrm{drops}} \le d_{23,i} - d_{-1,i} \le 0.40$, implying $N_{\mathrm{drops}} \le 4$.
+\end{proof}
+
+\begin{theorem}[Exact KKT Priority-Weighted Water-Filling \& Hamilton Conservation]
+\label{thm:hamilton}
+For pool supply $R_0 \in \Z_{\ge 0}$, zone requests $Q = (Q_1,\dots,Q_K) \in \Z_{\ge 0}^K$, and strictly positive priority weights $w = (w_1,\dots,w_K) \in \R_{>0}^K$, consider the strictly convex quadratic shortfall program
+\[\min_{a \in \R^K} \; \frac{1}{2}\sum_{z=1}^{K} w_z (Q_z - a_z)^2 \quad \text{s.t.} \quad \sum_{z=1}^{K} a_z = R_0, \;\; 0 \le a_z \le Q_z.\]
+When $\sum_z Q_z \le R_0$, the policy returns $a = Q$. When $\sum_z Q_z > R_0 > 0$, define breakpoints $\beta_z = Q_z w_z$ sorted descending. Then the unique continuous optimum is $a_z^*(\nu^*) = \max(0, \min(Q_z, Q_z - \nu^*/w_z))$, where $\nu^* \ge 0$ is recovered exactly in $\mathcal{O}(K \log K)$ operations; higher $w_z$ strictly protects zone $z$ from cuts ($Q_1 = Q_2, w_1 > w_2 \implies a_1^* \ge a_2^*$). Projecting $a^*$ via bounded Hamilton largest-remainder rounding (incrementing only coordinates with $\lfloor a_z^* \rfloor < Q_z$) yields $A \in \Z_{\ge 0}^K$ satisfying $0 \le A_z \le Q_z$ and $\sum_{z=1}^{K} A_z = \min(R_0, \sum_z Q_z)$ exactly \parencite{Balinski1982}.
+\end{theorem}
+\begin{proof}
+The Lagrangian is $\mathcal{L}(a,\nu) = \frac{1}{2}\sum_z w_z(Q_z - a_z)^2 + \nu(\sum_z a_z - R_0)$ with box bounds $0 \le a_z \le Q_z$. Stationarity yields $a_z^*(\nu) = \Pi_{[0,Q_z]}(Q_z - \nu / w_z)$. Because $R_0 < \sum_z Q_z$, we have $\nu^* > 0$, so $Q_z - \nu^*/w_z < Q_z$ whenever $w_z > 0$ and $a_z^*(\nu) = \max(0, Q_z - \nu/w_z)$. Zone $z$ hits zero exactly at $\nu = \beta_z = Q_z w_z$. On any interval $[\beta_{(m+1)}, \beta_{(m)}]$ (with $\beta_{(K+1)} = 0$), the active set is $S_m = \{(1),\dots,(m)\}$ and $f(\nu) = \sum_{z=1}^K a_z^*(\nu) = \sum_{z \in S_m} Q_z - \nu \sum_{z \in S_m} w_z^{-1}$ is strictly decreasing and affine, crossing $R_0$ uniquely at $\nu^* = (\sum_{z \in S_m} Q_z - R_0)/\sum_{z \in S_m} w_z^{-1}$. If $Q_1 = Q_2$ and $w_1 > w_2$, then $\nu^*/w_1 < \nu^*/w_2$, yielding $a_1^* \ge a_2^*$. For integer projection, let $a_z^- = \lfloor a_z^* \rfloor$ and $k = R_0 - \sum_z a_z^- = \sum_z (a_z^* - a_z^-) \in \{0,\dots,K-1\}$. Any index with $a_z^- = Q_z$ has zero remainder (since $a_z^* \le Q_z \in \Z$), while there are at least $k$ indices with $a_z^* > a_z^-$ and therefore $a_z^- < Q_z$; incrementing the $k$ largest-remainder eligible indices produces $\sum_z A_z = R_0$ and $0 \le A_z \le Q_z$.
+\end{proof}
+
+\begin{proposition}[Geodesic Co-Location Surjection Identity]
+\label{prop:coloc}
+Under surjection $\phi: \{0,\dots,5\} \twoheadrightarrow \{0,\dots,4\}$ with $\phi(0) = \phi(3) = 2$ (Wuhan, $30.5928^\circ\mathrm{N}, 114.3055^\circ\mathrm{E}$), the Haversine distance satisfies $D_{\phi(0),\phi(3)} = 0$ identically.
+\end{proposition}
+\begin{proof}
+Identical coordinates $(\varphi_1, \lambda_1) = (\varphi_2, \lambda_2)$ imply $\Delta\varphi = \Delta\lambda = 0$, so $a = \sin^2(0) + \cos^2(\varphi_1)\sin^2(0) = 0$ and $2 R_{\oplus} \arcsin(\sqrt{0}) = 0$.
+\end{proof}
+
+\begin{theorem}[Single-Accrual End-of-Hour Holding Conservation (INV-05)]
+\label{thm:holding}
+Let $R_{t,z,i}^{\mathrm{end}}$ denote post-sales ending physical stock after macro hour $t$ (matching \code{exogenous\_transition}). Accruing holding cost $h_z R_{t,z,i}^{\mathrm{end}}$ strictly once at boundary $t \to t+1$ yields exact hourly charge $H_t = \sum_{z=0}^5 \sum_{i \in \mathcal{I}} h_z R_{t,z,i}^{\mathrm{end}}$, whereas naive per-tick accrual over $m = 3600$ seconds inflates holding cost by exact factor $m = 3600$ whenever $H_t > 0$ and stock is piecewise constant across ticks.
+\end{theorem}
+\begin{proof}
+By linearity, $\sum_{\tau=1}^{m} h_z R_{t,z,i}^{\mathrm{end}} = m \cdot h_z R_{t,z,i}^{\mathrm{end}}$. Dividing by $H_t > 0$ yields exact ratio $m = 3600$.
+\end{proof}
+
+\begin{theorem}[Market-Anchored Reference Evolution \& Exact Kink Threshold]
+\label{thm:refprice}
+Ignoring cent rounding, define
+\[r_{t+1,i} = \eta_{\mathrm{ref}} r_{t,i} + (1 - \eta_{\mathrm{ref}})\bigl[(1 - w_{\mathrm{eff}})p_{t,i} + w_{\mathrm{eff}} p_{t,i}^{\mathrm{comp}}\bigr]\]
+with $\eta_{\mathrm{ref}} \in (0,1)$ and $w_{\mathrm{eff}} = w_c \cdot c_t \in (0,1]$. Then: (i) $r_{t+1,i}$ is monotonically non-decreasing in $p_{t,i}$; (ii) if $p_{t,i}^{\mathrm{comp}} < p_{t,i}$, then $r_{t+1,i}$ decays strictly faster than own-price smoothing; and (iii) holding $p_{t+1,i} = p_{t,i}$, the Kahneman--Tversky loss-aversion surcharge kink ($\lambda_{\mathrm{loss}} = 2.25$) activates ($p_{t+1,i} > r_{t+1,i}$) if and only if
+\[p_{t,i}^{\mathrm{comp}} < p_{t,i} - \frac{\eta_{\mathrm{ref}}}{(1 - \eta_{\mathrm{ref}}) w_{\mathrm{eff}}}(r_{t,i} - p_{t,i}),\]
+which at canonical $(\eta_{\mathrm{ref}}, w_{\mathrm{eff}}) = (0.85, 0.30)$ equals $p_{t,i}^{\mathrm{comp}} < p_{t,i} - \frac{170}{9}(r_{t,i} - p_{t,i})$ (and activates for \emph{any} undercut $p_{t,i}^{\mathrm{comp}} < p_{t,i}$ when $r_{t,i} = p_{t,i}$) \parencite{Kahneman1979,Phillips2021}.
+\end{theorem}
+\begin{proof}
+Differentiating gives $\partial r_{t+1,i}/\partial p_{t,i} = (1-\eta_{\mathrm{ref}})(1-w_{\mathrm{eff}}) \ge 0$, proving (i). Subtracting $\eta_{\mathrm{ref}} r_{t,i} + (1-\eta_{\mathrm{ref}})p_{t,i}$ gives $(1-\eta_{\mathrm{ref}})w_{\mathrm{eff}}(p_{t,i}^{\mathrm{comp}} - p_{t,i}) < 0$, proving (ii). For (iii), $r_{t+1,i} < p_{t,i}$ rearranges via $1 - (1-\eta_{\mathrm{ref}})(1-w_{\mathrm{eff}}) = \eta_{\mathrm{ref}} + (1-\eta_{\mathrm{ref}})w_{\mathrm{eff}}$ to $\eta_{\mathrm{ref}}(r_{t,i} - p_{t,i}) + (1-\eta_{\mathrm{ref}})w_{\mathrm{eff}}(p_{t,i}^{\mathrm{comp}} - p_{t,i}) < 0$; dividing by $(1-\eta_{\mathrm{ref}})w_{\mathrm{eff}} > 0$ yields the exact threshold. At $(0.85, 0.30)$, $0.85/(0.15 \times 0.30) = 0.85/0.045 = 170/9 \approx 18.89$. (Code rounds $r_{t+1,i}$ to $0.01\,\mathrm{CNY}$ with floor $0.01$.)
+\end{proof}
+
+\begin{theorem}[Exact Principal ASC 606 / ASC 330 P\&L Closure]
+\label{thm:gaap}
+Assume zero unrecorded warehouse shrinkage (any carrier fault loss is tracked separately prior to dispatch) and a simplified net variable-consideration allowance without separate balance-sheet Right-of-Return Asset capitalization. Let $G_t = \sum q p$ be gross dispatched revenue, $\Gamma_t = \gamma_{\mathrm{ret}} G_t$ variable-consideration reserve, $N_t = G_t - \Gamma_t$ recognized revenue, and $C^{\mathrm{NRV}} = \sum_{z,i} \max(0, c_i - s_i) R_{T,z,i}$. Then $\sum_{t=0}^{T-1} U_t^{\mathrm{sold}} + \sum_{z,i} R_{T,z,i} = \sum_{z,i} R_{0,z,i}$ and $\Pi = \sum_{t=0}^{T-1}(N_t - \mathrm{COGS}_t - \mathrm{Pick}_t - \mathrm{Ship}_t - H_t) - C^{\mathrm{NRV}}$ identically \parencite{EY2026ASC606,Bhimani2023}.
+\end{theorem}
+\begin{proof}
+Each macro transfer redistributes integer units strictly between $z=0$ and $z \in \{1..5\}$ (Theorem~\ref{thm:hamilton}), conserving $\sum_z R_{t,z,i}$. Under zero unrecorded shrinkage, each dispatched sale decrements stock by $1$ and increments $U_t^{\mathrm{sold}}$ by $1$; telescoping over $t=0,\dots,T-1$ yields exact unit conservation. Linearity of summation across hourly settlements minus $C^{\mathrm{NRV}}$ yields exact P\&L closure.
+\end{proof}
+
+\begin{theorem}[CAVE Outward Smoothing-Interval Concavity Preservation]
+\label{thm:cave}
+Let $\hat{V}(s)$ be a continuous piecewise-linear function on $[b_0, b_K]$ with breakpoints $b_0 < \dots < b_K$ and non-increasing segment slopes $v_0 \ge v_1 \ge \dots \ge v_{K-1}$. Given sample subgradients $\pi^- \ge \pi^+$, step size $\alpha \in (0,1]$, and radii $\epsilon^-, \epsilon^+ \ge 0$ around $s \in [b_0, b_K]$ (inserted as breakpoints so $s = b_q$), let $\mathcal{J} = [b_m, b_n]$ be initialized to $[s-\epsilon^-, s+\epsilon^+]$ and stretched outward in \code{adp\_solvers.py} until
+\[v_{m-1} \ge \alpha \pi^- + (1-\alpha)v_m \quad (m > 0) \qquad \text{and} \qquad \alpha \pi^+ + (1-\alpha)v_{n-1} \ge v_n \quad (n < K).\]
+Updating $v'_k = \alpha\pi^- + (1-\alpha)v_k$ for $k \in [m,q)$ and $v'_k = \alpha\pi^+ + (1-\alpha)v_k$ for $k \in [q,n)$ (leaving outside slopes unchanged, then merging equal adjacent slopes) preserves concavity $v'_0 \ge \dots \ge v'_{K'-1}$ strictly without pool-adjacent-violators projection \parencite{GodfreyPowell2001,GodfreyPowell2002}.
+\end{theorem}
+\begin{proof}
+We check every adjacent pair $(k-1, k)$: (1) Outside $\mathcal{J}$ ($k < m$ or $k > n$), slopes are unchanged so ordering holds. (2) Inside $[m, q)$, $v_{k-1} \ge v_k$ and $1-\alpha \ge 0$ imply $\alpha\pi^- + (1-\alpha)v_{k-1} \ge \alpha\pi^- + (1-\alpha)v_k$; identically inside $[q, n)$ with $\pi^+$. (3) At $s = b_q$, since $\pi^- \ge \pi^+$ and $v_{q-1} \ge v_q$, $\alpha\pi^- + (1-\alpha)v_{q-1} \ge \alpha\pi^+ + (1-\alpha)v_q$. (4) At boundaries $b_m$ ($m > 0$) and $b_n$ ($n < K$), the outward stretch terminates in at most $K$ steps (worst case $m=0$ or $n=K$) with $v_{m-1} \ge v'_m$ and $v'_{n-1} \ge v_n$ satisfied explicitly. Merging equal adjacent slopes preserves piecewise-linear derivatives everywhere. Finite sums over disjoint coordinates $(z,i)$ remain jointly concave.
+\end{proof}
+
+\begin{theorem}[Valid Relaxation Upper Bound of the Price-Elastic CRN Oracle]
+\label{thm:oracle}
+Consider a price-agnostic CRN quantile path
+\[\omega = \bigl\{(u_{h,z,i}, \xi_h^{\mathrm{comp}}, \beta_h)\bigr\}_{h=0}^{T-1}\]
+with Poisson PPF demand
+\[D_{h,z,i}(d, r, p^{\mathrm{comp}}) = F_{\mathrm{Pois}}^{-1}\!\bigl(u_{h,z,i};\, \mu(d, r, p^{\mathrm{comp}})\bigr)\]
+for regional demand zones $z \in \{1,\dots,5\}$. Let $V^{\mathrm{UB}}(\omega)$ be the HiGHS LP optimum using upper reference path $\bar{r}_h$ (held at $d=0$), convex tier constraint
+\[\sum_{d \in \mathcal{D} :\, D_{h,z,i} > 0} \frac{x_{h,z,d}}{D_{h,z,i}(d, \bar{r}_h, p_h^{\mathrm{comp}})} \le 1\]
+(omitting variables with $D_{h,z,i} = 0$), minimum fulfillment cost $c_{\min} = \min_{z \in \{0,\dots,5\}}(c_z^{\mathrm{pick}} + c_z^{\mathrm{ship}})$, and minimum holding rate $h_{\min} = \min(h_0, h_1)$, minus $R_{0,i} h_{\min} T$. Then $V^{\mathrm{UB}}(\omega) \ge V^{\pi}(\omega)$ for every feasible policy $\pi \in \Pi$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:refprice}(i), holding full price ($d=0$) dominates any markdown $d \ge 0$ in updating $r$, so $r_h^{\pi} \le \bar{r}_h$. Because Prospect-Theory perceived gain/loss is non-decreasing in $r$ and the Poisson distribution is stochastically ordered in rate $\mu$, $D_{h,z,i}(d_h^{\pi}, r_h^{\pi}, p_h^{\mathrm{comp}}) \le D_{h,z,i}(d_h^{\pi}, \bar{r}_h, p_h^{\mathrm{comp}})$. Any realized sale $y_{h,z}^{\pi}$ (aggregating local plus Pool-0 fallback sales serving zone-$z$ demand) satisfies $0 \le y_{h,z}^{\pi} \le D_{h,z,i}(d_h^{\pi}, \bar{r}_h, p_h^{\mathrm{comp}})$ (carrier fault loss $\ge 0$ and fallback acceptance $\le 1$); setting $x_{h,z,d_h^{\pi}} = y_{h,z}^{\pi}$ (and $0$ elsewhere, respecting the $D_{h,z,i} > 0$ guard) is LP-feasible. Each sold unit pays at least $c_{\min}$ fulfillment and at least $h_{\min} h$ holding under Theorem~\ref{thm:holding} (end-of-hour accrual on $R_{t,z,i}^{\mathrm{end}}$; e.g., $0$ if sold in hour $h = 0$), yielding credit at most $h_{\min}(T-h)$ relative to $-R_{0,i} h_{\min} T$, while unsold stock incurs at least $\max(0, c_i - s_i) + h_{\min} T$. Hence LP optimality ensures $V^{\mathrm{UB}}(\omega) \ge V^{\pi}(\omega)$.
+\end{proof}
+
+\begin{proposition}[Causal Non-Anticipativity \& Held-Out Vault Non-Leakage]
+\label{prop:causal}
+For any two CRN paths $\omega, \omega'$ identical on $\{0,\dots,t\}$, the action returned by \code{RollingHorizonDLA.get\_action}$(S_t, \emptyset, t)$ satisfies $\pi^{\mathrm{DLA}}(S_t(\omega)) = \pi^{\mathrm{DLA}}(S_t(\omega'))$. Furthermore, under distinct scenario digests $H(\Omega_{\mathrm{train}}) \neq H(\Omega_{\mathrm{holdout}})$, \code{HeldOutVaultReferee} guarantees that each candidate identifier is scored at most once on $\Omega_{\mathrm{holdout}}$, preventing adaptive overfitting.
+\end{proposition}
+\begin{proof}
+\code{\_solve\_sku\_lookahead\_lp} reads exclusively $(R_t, I_t, B_t)$ and deterministic diurnal curve $\psi(h)$ for $h \ge t$, receiving zero references to $\omega_{t+1:T}$; thus it is $\mathcal{F}_t$-measurable. \code{HeldOutVaultReferee} checks $H(\Omega_{\mathrm{train}}) \neq H(\Omega_{\mathrm{holdout}})$ at construction and maintains a consumed-ID set raising \code{HeldOutLeakageError} on any repeat held-out scoring call.
+\end{proof}
+
+\begin{theorem}[Tamper-Evident Chain Integrity \& Garcia-Molina Zero-Leakage]
+\label{thm:ledger-saga}
+Under collision-resistant SHA-256, altering any payload or link hash at sequence $k \le L$ in a tip-bound Haber--Stornetta chain violates verification at some index $\le L$ \parencite{HaberStornetta1991}. Furthermore, assume \emph{backward-recovery liveness}: once step $T_m$ fails, each compensating inverse $C_j$ ($j = m-1,\dots,1$) is idempotent and eventually completes. Then executing $C_1 \circ \dots \circ C_{m-1}$ restores initial soft-hold, payment, and pick-slot balances identically \parencite{GarciaMolina1987}.
+\end{theorem}
+\begin{proof}
+By induction from genesis $H_0$, $H_k = \mathrm{SHA256}(H_{k-1} \parallel \mathrm{seq}_k \parallel \mathrm{hash}(\mathrm{payload}_k))$ commits transitively to all prior entries; altering $\mathrm{payload}_k$ changes its digest except with negligible probability, forcing mismatch against $H_k$ or the bound tip hash. For Saga recovery, under backward-recovery liveness and idempotency of $C_j$, telescoping $(C_1 \circ \dots \circ C_{m-1})(T_{m-1} \circ \dots \circ T_1(s)) = s$ leaves zero dangling holds or orphaned authorizations.
+\end{proof}
+
+\section{Parity-First Evaluation, Tobit EM, Efficient Frontier \& Epistemic Kernels}
+
+\subsection{Right-Censored Demand Recovery (Gaussian \& Shifted Log-Normal Tobit EM)}
+Given observed sales $y_k \ge 0$ and stockout indicator $c_k \in \{0,1\}$ (with FreshRetailNet-50K verified polarity $c_k = 1 \iff \texttt{\small hours\_stock\_status} = 1$), classical Gaussian right-censored Tobit EM iterates E-step conditional expectations $\E[D_k \mid D_k \ge y_k] = \mu + \sigma \lambda(\alpha_k)$ with inverse Mills ratio $\lambda(\alpha_k) = \phi(\alpha_k)/(1 - \Phi(\alpha_k))$, $\alpha_k = (y_k - \mu)/\sigma$ \parencite{Tobin1958,Dempster1977}, addressing stockout-censored demand (\enquote{sales are not demand}, \parencite{DeJans2026}). To ensure non-negative expected demand ($\ge 0$) and reduce negative-tail distortion on zero-inflated normalized retail series relative to raw Gaussian Tobit, this implementation pairs Gaussian Tobit EM with shifted \code{log1p} Log-Normal Tobit EM ($z_k = \ln(y_k + \epsilon)$, $\epsilon = 1.0$; without left-censoring at $z_k = 0$, the implied latent variable $D = e^Z - 1$ carries support $(-1, \infty)$):
+\[\widehat{\E[D]} = \max\!\left(0,\; \exp\!\left(\mu_{\log} + \tfrac{1}{2}\min(\sigma_{\log}^2, 16)\right) - \epsilon\right),\]
+where $\min(\sigma_{\log}^2, 16)$ acts strictly as a numerical overflow guard.
+
+\subsection{CRN Paired Inference, EVPI Gap Closed \& Parity-First Evaluation}
+Converting profit $\Pi$ to negated-profit cost $L = -\Pi$, paired Common Random Numbers evaluation computes $\Delta_s = L_s^{\mathrm{cand}} - L_s^{\mathrm{base}}$ across identical quantile streams, reducing variance $\mathrm{SE}_{\mathrm{paired}} = s(\Delta)/\sqrt{S} \ll \mathrm{SE}_{\mathrm{indep}}$ when $\mathrm{Corr}(L^{\mathrm{cand}}, L^{\mathrm{base}}) > 0$. Reachable gap closed equals $(L_{\mathrm{base}} - L_{\mathrm{cand}})/(L_{\mathrm{base}} - L_{\mathrm{oracle}})$ \parencite{Powell2022,DeJans2025,DeJans2026}. Following parity-first sequencing, simulator checks execute \emph{before} hyperparameter tuning and counterfactual ranking: Stage~1 (\code{DETERMINISTIC\_TRANSITION\_REPLAY\_CHECK}) verifies independent transition/accounting replay consistency ($|S_t - \hat{S}_t| \le 10^{-6}$, noting JD.com lacks hourly warehouse ledgers for ERP replay); Stage~2 compares a non-tautological reference (scaled 31-day JD.com median gross revenue in 5-SKU empirical mode, or an independent matched-regime OOS block in 20-SKU and synthetic modes) against the simulated PFA distribution via empirical PIT quantile. Complexity promotion tests the champion against the \emph{best tuned simpler policy} (tuned \code{ParametricMarkupCFA} empirically; tuned \code{CaveInventoryVFA} synthetically), not merely untuned \code{StaticMarkdownPFA}.
+
+\subsection{Lagrangian Guardrail Efficient Frontier \& LP-to-CFA Hybrid}
+When $\theta_{\mathrm{buffer}} > 0$, \code{RollingHorizonDLA} acts as a parameterized \code{RecedingHorizonLP\_CFA}. Unlike Theorem~\ref{thm:oracle}'s multi-tier relaxation LP, the policy executes an outer loop solving one separate HiGHS LP per candidate discrete markdown depth $d \in \mathcal{D}_{\mathrm{safe}}$; thus $d$ is a fixed parameter inside each LP, adding continuation credit $(1 - w_{\mathrm{term}})\theta_{\mathrm{buffer}} m_i(0)$ and erosion guard $-(1 - w_{\mathrm{term}})\theta_{\mathrm{buffer}} \cdot \frac{1}{2} P_i^0 d$ directly onto the terminal pool variable \code{rem\_pool}, where $w_{\mathrm{term}} = H_{\mathrm{eff}}/(T - t)$. To trace the profit--overhang--brand Pareto surface, the frontier sweep evaluates dual multipliers $(\lambda_{\mathrm{overhang}}, \lambda_{\mathrm{brand}}) \ge 0$ (including a ceteris-paribus slice fixing $\lambda_{\mathrm{overhang}} = 50$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Overhang penalty:} penalizes projected terminal unsold units by $\lambda_{\mathrm{overhang}}$ CNY/unit. In LP-CFA, it is applied symmetrically across all six nodes via the exact mass-conservation identity
+    \[-w_{\mathrm{term}}\lambda_{\mathrm{overhang}}\Bigl(R_{\mathrm{tot}} - \sum_{s,z}(x_{s,z}^{\mathrm{loc}}+x_{s,z}^{\mathrm{pool}})\Bigr),\]
+    preventing transfer evasion via $tr_z$ into regional zones that would occur if attached solely to \code{rem\_pool}; in VFA it is weighted by $\frac{t+1}{T}$; in CFA it is divided by remaining hours $T-t$.
+    \item \textbf{Brand-erosion penalty:} projects constant-tier reference anchor $r_{\mathrm{proj}} = \eta_{\mathrm{ref}}^{T-t} r_t + (1-\eta_{\mathrm{ref}}^{T-t})p_{\mathrm{eff}}$ and deducts $\lambda_{\mathrm{brand}} \cdot \max(0, (P_i^0 - r_{\mathrm{proj}})/P_i^0 - 0.18) \cdot \max(1, R_{t,i}^{\mathrm{tot}})$.
+\end{itemize}
+
+\subsection{BOED D-Optimality, Dual Clipping \& 10 Epistemic Kernel Modules}
+\code{ParametricMarkupCFA} calibrates four candidate $\theta$ vectors via D-optimal design $\max \ln \det(R_0 + \sigma^{-2} X^\top X)$ \parencite{Chaloner1995,Huan2024}, while \code{FlashActionShield.clip\_shadow\_dual} clips raw scarcity duals to $[0, 250\,\mathrm{CNY}]$ with full audit logging. Ten vendored epistemic kernel modules supply diagnostic bounds: \code{BootstrapParticleFilter} \parencite{Chopin2020}, \code{CensoredDemandActiveLearner} \parencite{Settles2012}, \code{ManskiIdentificationBounds} \parencite{Manski2003,Molinari2020}, B\"uhlmann--Straub credibility \& SafeBayes $\eta_{\mathrm{sb}}$ \parencite{BuhlmannGisler2005,Grunwald2017,Knoblauch2022}, Nagle EVE \parencite{Nagle2024}, Coles POT-GPD \parencite{Coles2001,McNeil2015}, competing-risk Aalen--Johansen CIF \parencite{KaplanMeier1958,Collett2023}, minimax switchback design \parencite{Bojinov2023}, SWITCH-DR / G-ESS \parencite{Wang2017,Uehara2026,Martino2017}, and Sinkhorn OT drift \parencite{PeyreCuturi2019,Ramdas2017}.
+
+\clearpage
+\appendix
+
+\section{Master Nomenclature Glossary}
+
+\begin{xltabular}{\textwidth}{l l L}
+\caption{Symbol and Parameter Glossary}\label{tab:nomenclature}\\
+\toprule
+\textbf{Symbol} & \textbf{Domain / Unit} & \textbf{Canonical Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Domain / Unit} & \textbf{Canonical Definition} \\
+\midrule
+\endhead
+$t$ & $\{0,\dots,23\}$ (h) & Macro decision epoch index \\
+$\tau$ & $\{1,\dots,3600\}$ (s) & Intra-hour clock tick within macro hour $t$ \\
+$n$ & $\{1,\dots,N_t\}$ & Discrete customer arrival index within hour $t$ \\
+$z$ & $\{0,\dots,5\}$ & Logical fulfillment node ($0$=National Pool, $1..5$=Regional) \\
+$g$ & $\{0,\dots,4\}$ & Physical geodesic cluster ($g=2$ shared by $z=0,3$) \\
+$i \in \mathcal{I}$ & Index & Hero SKU identifier ($|\mathcal{I}|=20$ full, $5$ core benchmark) \\
+$S_t, S_t^x$ & State Space & Pre- and post-decision Powell Markov states $(R_t, I_t, B_t)$ \\
+$d_{t,i}$ & $\{0.0, 0.1, 0.2, 0.3, 0.4\}$ & Discrete monotonic markdown depth \\
+$P_i^0$ & CNY & Regular listed base price \\
+$c_i, s_i$ & CNY & Unit COGS ($0.45 P_i^0$) and salvage NRV ($0.35 P_i^0$) \\
+$r_{t,i}$ & CNY & Market-anchored behavioral reference price \\
+$\eta_{\mathrm{ref}}$ & $(0,1]$ & Reference anchor smoothing factor ($0.85$) \\
+$\eta_{\mathrm{sb}}$ & $(0,1]$ & SafeBayes generalized-Bayes learning rate \\
+$\lambda_{\mathrm{loss}}$ & $\ge 1.0$ & Prospect-Theory loss-aversion multiplier ($2.25$) \\
+$\lambda_{\mathrm{overhang}}$ & $\ge 0$ CNY/u & Lagrangian penalty per projected terminal unsold unit \\
+$\lambda_{\mathrm{brand}}$ & $\ge 0$ CNY/(u$\cdot$ef) & Lagrangian penalty per unit and excess erosion fraction above $0.18$ \\
+$b_k, v_k, \mathcal{J}$ & $\R, \R_{\ge 0}$, interval & CAVE breakpoints, non-increasing slopes, and smoothing interval \\
+$\theta_{\mathrm{buffer}}$ & $\ge 0$ & LP-to-CFA continuation/erosion hybrid multiplier \\
+$w_z$ & $> 0$ & Priority weight protecting zone $z$ in KKT water-filling \\
+$h_0, h_z$ & CNY/(unit$\cdot$h) & End-of-hour holding rates ($0.08$ pool, $0.15$ zone) \\
+$\gamma_{\mathrm{ret}}$ & $[0,1)$ & ASC~606 variable-consideration return reserve ($0.04$) \\
+$u_{h,z,i}$ & $(0.001, 0.999)$ & Price-agnostic CRN quantile draw \\
+$\mu_{t,z,i}$ & Arrivals/h & Price-elastic behavioral Poisson intensity \\
+$\mu_{\log}, \sigma_{\log}$ & $\R, \R_{\ge 0}$ & Shifted \code{log1p} Log-Normal Tobit EM latent parameters \\
+$\hat{V}_{z,i}(r)$ & CNY & Separable concave CAVE post-decision approximation \\
+$V^{\mathrm{UB}}(\omega)$ & CNY & Stock-feasible price-elastic HiGHS oracle upper bound \\
+$\mathrm{ESS}$ & $[1, N]$ & Effective sample size / Generalized Discrepancy ESS \\
+\bottomrule
+\end{xltabular}
+
+\clearpage
+\section{Math-to-Code, Test, and Provenance Traceability}
+
+\begingroup
+\footnotesize
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{3.6cm} L >{\raggedright\arraybackslash}p{1.45cm}}
+\caption{Theorem-to-Implementation Traceability Matrix}\label{tab:trace}\\
+\toprule
+\textbf{Result} & \textbf{Executable Module} & \textbf{Verification Test} & \textbf{Scope} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Result} & \textbf{Executable Module} & \textbf{Verification Test} & \textbf{Scope} \\
+\midrule
+\endhead
+Thm.~\ref{thm:mono} & \code{pricing\_domain.py}; \code{umf\_engine.py} & \code{test\_monotonic\_markdown\_guard\_rejects\_price\_increase}; \code{test\_margin\_safe\_markdown\_tiers\_blocks\_negative\_margin\_sku} & \code{LIVE} \\
+\addlinespace[2pt]
+Thm.~\ref{thm:hamilton} & \code{allotment\_domain.py} & \code{test\_property\_hamilton\_invariants}; \code{test\_property\_hamilton\_higher\_priority\_receives\_at\_least\_as\_much} & \code{LIVE} \\
+\addlinespace[2pt]
+Prop.~\ref{prop:coloc} & \code{topology.py} & \code{test\_canonical\_surjection\_and\_colocation\_identity} & \code{LIVE} \\
+\addlinespace[2pt]
+Thm.~\ref{thm:holding} & \code{umf\_engine.py} & \code{test\_umf\_single\_accrual\_holding\_and\_mass\_conservation} & \code{LIVE} \\
+\addlinespace[2pt]
+Thm.~\ref{thm:refprice} & \code{pricing\_domain.py} & \code{test\_market\_anchored\_reference\_price\_activates\_loss\_aversion\_kink} & \code{LIVE} \\
+\addlinespace[2pt]
+Thm.~\ref{thm:gaap} & \code{gaap\_accounting\_service.py} & \code{test\_umf\_single\_accrual\_holding\_and\_mass\_conservation} & \code{VENDORED} \\
+\addlinespace[2pt]
+Thm.~\ref{thm:cave} & \code{policies/vfa.py}; \code{\_kernels/core/adp\_solvers.py} & \code{test\_all\_four\_policy\_classes\_cave\_concavity\_and\_dla\_highs\_causality} & \code{VENDORED} \\
+\addlinespace[2pt]
+Thm.~\ref{thm:oracle} & \code{flash\_campaign\_orchestrator.py} & \code{test\_paired\_crn\_tournament\_and\_gate\_d30\_anti\_synthetic\_guard} & \code{LIVE} \\
+\addlinespace[2pt]
+Prop.~\ref{prop:causal} & \code{policies/dla.py}; \code{decision\_factory\_service.py} & \code{test\_crn\_price\_elasticity\_and\_causal\_non\_anticipativity}; \code{test\_profit\_sign\_negation\_referee\_leakage\_guard\_and\_stress\_matrix} & \code{LIVE} \\
+\addlinespace[2pt]
+Thm.~\ref{thm:ledger-saga} & \code{checkout\_saga\_service.py}; \code{duckdb\_adapter.py} & \code{test\_saga\_commit\_reverse\_compensation\_idempotency\_and\_fencing}; \code{test\_cryptographic\_sha256\_hash\_chain\_and\_tamper\_detection} & \code{VENDORED} \\
+\addlinespace[2pt]
+Sec.~3.1 & \code{decision\_factory\_service.py}; \code{empirical\_etl\_adapter.py} & \code{test\_tobit\_em\_decensoring\_recovers\_higher\_uncensored\_mean}; \code{test\_lognormal\_tobit\_em\_nonnegative\_and\_uplift} & \code{VENDORED} \\
+\addlinespace[2pt]
+Sec.~3.2--3.3 & \code{flash\_campaign\_orchestrator.py}; \code{policies/cfa.py}; \code{policies/vfa.py} & \code{test\_equal\_vfa\_tuning\_5world\_stress\_and\_non\_tautological\_parity}; \code{test\_cfa\_and\_vfa\_separable\_get\_action\_matches\_full\_evaluation\_bit\_exact} & \code{LIVE} \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\printbibliography[title={References}]
+\end{document}

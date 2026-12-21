@@ -1,0 +1,184 @@
+{
+  "dataset_label": "EMPIRICAL_OPEN_BENCHMARK_JD_MSOM_2020_FRN50K",
+  "seed": 2026,
+  "campaigns": 10,
+  "sku_subset": 5,
+  "tuned_cfa_theta": [
+    0.15,
+    0.4,
+    0.25
+  ],
+  "tuned_dla_theta_buffer": 0.85,
+  "lambda_pairs": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      20.0,
+      0.0
+    ],
+    [
+      50.0,
+      0.0
+    ],
+    [
+      50.0,
+      250.0
+    ],
+    [
+      50.0,
+      600.0
+    ],
+    [
+      80.0,
+      250.0
+    ],
+    [
+      120.0,
+      600.0
+    ]
+  ],
+  "points": [
+    {
+      "policy_name": "ParametricMarkupCFA",
+      "lambda_overhang": 0.0,
+      "lambda_brand": 0.0,
+      "mean_net_gaap_cny": 43919.168679999995,
+      "mean_sell_through": 0.8714999999999999,
+      "p95_overhang_ratio": 0.19728571428571426,
+      "max_reference_erosion": 0.25016778523489935,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "RecedingHorizonLP_CFA",
+      "lambda_overhang": 0.0,
+      "lambda_brand": 0.0,
+      "mean_net_gaap_cny": 55773.07991999999,
+      "mean_sell_through": 0.8147857142857143,
+      "p95_overhang_ratio": 0.2844642857142857,
+      "max_reference_erosion": 0.21674496644295302,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "ParametricMarkupCFA",
+      "lambda_overhang": 20.0,
+      "lambda_brand": 0.0,
+      "mean_net_gaap_cny": 43343.16992,
+      "mean_sell_through": 0.9227142857142857,
+      "p95_overhang_ratio": 0.1107142857142857,
+      "max_reference_erosion": 0.3058974358974359,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "RecedingHorizonLP_CFA",
+      "lambda_overhang": 20.0,
+      "lambda_brand": 0.0,
+      "mean_net_gaap_cny": 54994.10066,
+      "mean_sell_through": 0.9509285714285713,
+      "p95_overhang_ratio": 0.08935714285714286,
+      "max_reference_erosion": 0.28948717948717945,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "ParametricMarkupCFA",
+      "lambda_overhang": 50.0,
+      "lambda_brand": 0.0,
+      "mean_net_gaap_cny": 42674.85478,
+      "mean_sell_through": 0.9342857142857144,
+      "p95_overhang_ratio": 0.09874999999999999,
+      "max_reference_erosion": 0.31610738255033555,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "RecedingHorizonLP_CFA",
+      "lambda_overhang": 50.0,
+      "lambda_brand": 0.0,
+      "mean_net_gaap_cny": 48115.19836,
+      "mean_sell_through": 0.9937142857142856,
+      "p95_overhang_ratio": 0.014821428571428567,
+      "max_reference_erosion": 0.30133555926544237,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "ParametricMarkupCFA",
+      "lambda_overhang": 50.0,
+      "lambda_brand": 250.0,
+      "mean_net_gaap_cny": 47026.39436,
+      "mean_sell_through": 0.896142857142857,
+      "p95_overhang_ratio": 0.16557142857142856,
+      "max_reference_erosion": 0.24312080536912747,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "RecedingHorizonLP_CFA",
+      "lambda_overhang": 50.0,
+      "lambda_brand": 250.0,
+      "mean_net_gaap_cny": 52687.6466,
+      "mean_sell_through": 0.9586428571428571,
+      "p95_overhang_ratio": 0.09453571428571428,
+      "max_reference_erosion": 0.2571794871794872,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "ParametricMarkupCFA",
+      "lambda_overhang": 50.0,
+      "lambda_brand": 600.0,
+      "mean_net_gaap_cny": 47345.621819999986,
+      "mean_sell_through": 0.8902857142857143,
+      "p95_overhang_ratio": 0.17682142857142855,
+      "max_reference_erosion": 0.2398657718120805,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "RecedingHorizonLP_CFA",
+      "lambda_overhang": 50.0,
+      "lambda_brand": 600.0,
+      "mean_net_gaap_cny": 52920.72468000001,
+      "mean_sell_through": 0.9537142857142855,
+      "p95_overhang_ratio": 0.10807142857142857,
+      "max_reference_erosion": 0.2361538461538462,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "ParametricMarkupCFA",
+      "lambda_overhang": 80.0,
+      "lambda_brand": 250.0,
+      "mean_net_gaap_cny": 46865.84231999999,
+      "mean_sell_through": 0.9022857142857144,
+      "p95_overhang_ratio": 0.15503571428571428,
+      "max_reference_erosion": 0.26371794871794874,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "RecedingHorizonLP_CFA",
+      "lambda_overhang": 80.0,
+      "lambda_brand": 250.0,
+      "mean_net_gaap_cny": 50830.974420000006,
+      "mean_sell_through": 0.9802857142857142,
+      "p95_overhang_ratio": 0.043071428571428566,
+      "max_reference_erosion": 0.28205128205128205,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "ParametricMarkupCFA",
+      "lambda_overhang": 120.0,
+      "lambda_brand": 600.0,
+      "mean_net_gaap_cny": 46993.25207999999,
+      "mean_sell_through": 0.8970714285714287,
+      "p95_overhang_ratio": 0.16653571428571426,
+      "max_reference_erosion": 0.24397435897435898,
+      "passes_operational_hurdles": false
+    },
+    {
+      "policy_name": "RecedingHorizonLP_CFA",
+      "lambda_overhang": 120.0,
+      "lambda_brand": 600.0,
+      "mean_net_gaap_cny": 49893.829000000005,
+      "mean_sell_through": 0.9786428571428571,
+      "p95_overhang_ratio": 0.05424999999999998,
+      "max_reference_erosion": 0.26615384615384613,
+      "passes_operational_hurdles": false
+    }
+  ]
+}

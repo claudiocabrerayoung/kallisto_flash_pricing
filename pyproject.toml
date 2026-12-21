@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kallisto_flash_pricing"
+version = "0.1.0"
+description = "Two-timescale flash-sale markdown optimization and two-echelon allotment engine."
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Claudio Cabrera", email = "cld.config@gmail.com" }
+]
+dependencies = [
+    "duckdb>=0.9.0",
+    "scipy>=1.11.0",
+    "numpy>=1.26.0",
+    "pydantic>=2.0.0",
+    "starlette>=0.40.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/claudiocabrerayoung/kallisto_flash_pricing"
+Repository = "https://github.com/claudiocabrerayoung/kallisto_flash_pricing.git"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "mypy>=1.0",
+    "ruff>=0.1.0",
+    "hypothesis>=6.0",
+    "pypdf>=4.0.0",
+    "anyio>=4.0.0",
+    "httpx>=0.27.0"
+]
+server = [
+    "uvicorn>=0.30.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_reexport = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = ["scipy.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "A",   # flake8-builtins
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific rules
+]
+ignore = [
+    "UP046", # allow generic class syntax compatible across versions
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Preserve standard mathematical notation (X, S, W, R_0, B_t) and equation docstrings in kernels.
+"src/kallisto_flash_pricing/_kernels/**/*.py" = ["E501", "N802", "N803", "N806", "N815"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v -W ignore"

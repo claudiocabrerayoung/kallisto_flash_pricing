@@ -1,0 +1,83 @@
+{
+  "manifest_version": "1.0.0",
+  "dataset_label": "EMPIRICAL_OPEN_BENCHMARK_JD_MSOM_2020_FRN50K",
+  "generated_at_utc": "2026-12-14T21:15:03.507454+00:00",
+  "include_clicks": false,
+  "file_count": 8,
+  "total_bytes": 220699377,
+  "manifest_sha256": "c11c7da16428886066ec87e5d17c236170d2ac02e4c9878fe40c017b90a140ad",
+  "files": [
+    {
+      "dataset_group": "freshretailnet_50k",
+      "relative_path": "freshretailnet_50k/eval.parquet",
+      "url": "https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/eval.parquet",
+      "byte_size": 8440124,
+      "sha256": "1b118840664280c6b88bffc84c80ee1f54c05d911e354b7599e5da10995e960e",
+      "pinned_sha256_verified": true,
+      "optional": false
+    },
+    {
+      "dataset_group": "freshretailnet_50k",
+      "relative_path": "freshretailnet_50k/train.parquet",
+      "url": "https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/train.parquet",
+      "byte_size": 106436287,
+      "sha256": "6706832db892bbae4969c19d87e07975d2543d2ba7d7d4756360654785de5a3d",
+      "pinned_sha256_verified": true,
+      "optional": false
+    },
+    {
+      "dataset_group": "jd_msom_2020",
+      "relative_path": "jd_msom_2020/JD_delivery_data.csv",
+      "url": "https://huggingface.co/datasets/a6687543/MSOM_Data_Driven_Challenge_2020/resolve/main/JD_delivery_data.csv",
+      "byte_size": 24631301,
+      "sha256": "a21d711b4a718429dd5b9f5fc654958cba751107208f025c9bc733ecbbb1fe65",
+      "pinned_sha256_verified": true,
+      "optional": false
+    },
+    {
+      "dataset_group": "jd_msom_2020",
+      "relative_path": "jd_msom_2020/JD_inventory_data.csv",
+      "url": "https://huggingface.co/datasets/a6687543/MSOM_Data_Driven_Challenge_2020/resolve/main/JD_inventory_data.csv",
+      "byte_size": 3357497,
+      "sha256": "43d674598d3c99d173c4c357a642eec730e01857ec3038055b830d312224de27",
+      "pinned_sha256_verified": false,
+      "optional": false
+    },
+    {
+      "dataset_group": "jd_msom_2020",
+      "relative_path": "jd_msom_2020/JD_network_data.csv",
+      "url": "https://huggingface.co/datasets/a6687543/MSOM_Data_Driven_Challenge_2020/resolve/main/JD_network_data.csv",
+      "byte_size": 297,
+      "sha256": "7a01913ad2ba8b797bf6e89a39e1551fbc2f1ef25051c97e018abef97bcfb32b",
+      "pinned_sha256_verified": false,
+      "optional": false
+    },
+    {
+      "dataset_group": "jd_msom_2020",
+      "relative_path": "jd_msom_2020/JD_order_data.csv",
+      "url": "https://huggingface.co/datasets/a6687543/MSOM_Data_Driven_Challenge_2020/resolve/main/JD_order_data.csv",
+      "byte_size": 58858922,
+      "sha256": "ed7749ce2b6bd38afc872c020711baf315531860221e7a7c572e5bbfb9dfdccc",
+      "pinned_sha256_verified": true,
+      "optional": false
+    },
+    {
+      "dataset_group": "jd_msom_2020",
+      "relative_path": "jd_msom_2020/JD_sku_data.csv",
+      "url": "https://huggingface.co/datasets/a6687543/MSOM_Data_Driven_Challenge_2020/resolve/main/JD_sku_data.csv",
+      "byte_size": 1081700,
+      "sha256": "4414d338f328a9544cc31f17325f4d3328c6a4bbb6c935fbd1b96323602c43e9",
+      "pinned_sha256_verified": false,
+      "optional": false
+    },
+    {
+      "dataset_group": "jd_msom_2020",
+      "relative_path": "jd_msom_2020/JD_user_data.csv",
+      "url": "https://huggingface.co/datasets/a6687543/MSOM_Data_Driven_Challenge_2020/resolve/main/JD_user_data.csv",
+      "byte_size": 17893249,
+      "sha256": "498a54cd03ece746d6af4e4818ad85443704b04d3a2fabbd08a432eb9d01234c",
+      "pinned_sha256_verified": true,
+      "optional": false
+    }
+  ]
+}

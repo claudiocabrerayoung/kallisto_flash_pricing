@@ -1,0 +1,2 @@
+# Directory for frozen deterministic calibration fixtures (JSON)
+# Version-controlled to guarantee hermetic test execution.

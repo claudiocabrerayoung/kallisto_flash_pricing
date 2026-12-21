@@ -1,0 +1,337 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.85in,headheight=14pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\numberwithin{equation}{section}
+
+\usepackage[table]{xcolor}
+\definecolor{kallistoPrimary}{RGB}{17,58,107}
+\definecolor{kallistoAccent}{RGB}{24,116,165}
+\definecolor{kallistoSlate}{RGB}{65,78,94}
+\definecolor{kallistoBg}{RGB}{243,247,251}
+\definecolor{kallistoWarnBg}{RGB}{255,248,236}
+\definecolor{kallistoWarnBorder}{RGB}{194,120,14}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+\newtcolorbox{provenancebox}[1][Scope \& Readiness Guide]{
+  colback=kallistoWarnBg,
+  colframe=kallistoWarnBorder,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small,
+  title={#1},
+  breakable
+}
+
+\newtcolorbox{formalbox}[1][Architectural Contract]{
+  colback=kallistoBg,
+  colframe=kallistoPrimary,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small,
+  title={#1},
+  breakable
+}
+
+\usepackage{textcomp}
+\newcommand{\us}{\textmu s}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{kallistoPrimary}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\large\bfseries\color{kallistoAccent}}{\thesubsection}{0.6em}{}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{kallistoSlate}\textit{Project Kallisto — Monograph I: Technical \& Empirical Whitepaper}}
+\fancyhead[R]{\small\color{kallistoSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\addbibresource{referencias.bib}
+
+\usepackage{csquotes}
+\usepackage[hidelinks,colorlinks=true,linkcolor=kallistoPrimary,citecolor=kallistoAccent,urlcolor=kallistoAccent]{hyperref}
+
+\hypersetup{
+  pdftitle={Project Kallisto: Technical and Empirical Architecture Whitepaper},
+  pdfauthor={Claudio Cesar Cabrera Young},
+  pdfsubject={Sequential Decision Analytics, Flash-Sale Markdown, CAVE VFA, Parity-First CRN Evaluation, ASC 606, SRE}
+}
+
+\DeclareRobustCommand{\code}[1]{\begingroup\small\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \singlespacing
+    \centering
+    \vspace*{0.4cm}
+    {\small\bfseries\color{kallistoAccent} STOCHASTIC OPTIMIZATION ARCHITECTURE SERIES $\cdot$ MONOGRAPH I OF III\par}
+    \vspace{0.3cm}
+    {\LARGE\bfseries\color{kallistoPrimary} Project Kallisto: Two-Timescale Flash-Sale Markdown Optimization and Multi-Echelon Allotment Orchestration\par}
+    \vspace{0.25cm}
+    {\large\bfseries Technical Architecture, Vendored Core Primitives, JD.com \& FreshRetailNet-50K Parity-First CRN Benchmarks, and Guardrail Efficient Frontier\par}
+    \vspace{0.5cm}
+
+    \begin{tabular}{rl}
+        \textbf{Formulation / Package:} & \code{FORM-01} (\code{kallisto\_flash\_pricing}) \\
+        \textbf{Core Primitives:} & Self-contained vendored \code{\_kernels/} (37 leaf modules, NumPy \& SciPy) \\
+        \textbf{Release:} & Public Release \\
+        \textbf{Author:} & Claudio C\'esar Cabrera Young \\
+        \textbf{Date:} & December 2026 \\
+    \end{tabular}
+
+    \vspace{0.7cm}
+    \begin{provenancebox}[Scope \& Readiness Guide]
+    \small
+    \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+        \item \textbf{Implemented Runtime [\code{LIVE}]:} Hexagonal pure domain, perimeter parsers, \code{FlashActionShield} (\code{margin\_safe\_markdown\_tiers}), KKT priority-weighted Hamilton water-filling, UMF 5-tuple engine, Principal ASC~606/330 GAAP accounting, four Powell Policy Meta-Classes ($\mathcal{O}(|\mathcal{I}|)$ separable CFA/VFA) on equal 4-point train-split tuning budgets, parity-first CRN evaluation and complexity-gating service, 14-point ceteris-paribus Guardrail Efficient Frontier, consistent-hash OCC \code{CompareAndSet} shards, 4-step Garcia-Molina checkout Saga, fenced outbox, tip-bound SHA-256 ledger, 27-field SRE burn-rate gate, 4-scenario ChAP harness, 8-route Starlette reference API (deterministic in-memory gateways), 45-table DuckDB spine (\code{001}+\code{002}+\code{003}), 13 self-contained diagrams, and 90 hermetic tests verified green.
+        \item \textbf{Vendored Primitives [\code{VENDORED}]:} 37 pure-Python leaf primitives vendored under \code{src/kallisto\_flash\_pricing/\_kernels/} (\code{numpy} and \code{scipy} only; zero external private repository dependency), including \code{PiecewiseLinearCaveApproximator}, \code{HaberStornettaHashChainLedger}, Aalen--Johansen \code{competing\_risk\_claim\_realization}, and \code{decision\_factory\_protocol} / \code{decision\_factory\_inventory}. Six of the 11 estimator methods (across 10 vendored modules) inside \code{epistemic\_belief\_service.py} are offline diagnostic utilities outside the closed-loop hourly simulator.
+        \item \textbf{Open Benchmarks \& Readiness Gate [\code{OPEN BENCHMARK}]:} \textbf{JD.com MSOM 2020} \parencite{Chen2022JDMSOM} (549,989 raw / 258,659 1P clean orders, 31 days, 0 rival scrapes) and \textbf{FreshRetailNet-50K} \parencite{FreshRetailNet50K2025} (116.4M store-hours, 24.73\% OOS rate) are ingested locally under Git-ignored \code{data/raw/}. Campaign volume is normalized to 280 units/SKU with cross-vertical diurnal transfer. Live 2026+ merchant telemetry is not connected; \code{GateD30ReadinessReport} enforces \code{production\_capitalization\_unlocked = False}.
+    \end{itemize}
+    \end{provenancebox}
+
+    \vfill
+    {\small\color{kallistoSlate} Companion Volumes: Monograph~II (\textit{Executive \& Flash Operations Playbook}, zero-equation) and Monograph~III (\textit{Mathematical, Statistical \& Economic Foundations}, formal proofs \& nomenclature).\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\newpage
+
+\section{Executive Summary \& Companion Trilogy Scope}
+
+Project Kallisto (\code{FORM-01}) orchestrates sequential dynamic markdown pricing and two-echelon flash allotment over a finite 24-hour campaign horizon ($T = 24$) coupling hourly macro decisions ($t \in \{0, \dots, 23\}$, $\tau = 0$) with real-time customer arrivals ($n \in \{1,\dots,N_t\}$ within clock ticks $\tau \in \{1,\dots,3600\}$) across one virtual national pool (\code{POOL\_0\_NATIONAL}, $z = 0$, co-located with Wuhan at geodesic cluster $g = 2$) and five regional warehouses ($z \in \{1,\dots,5\}$) \parencite{Powell2022,Powell2026,Lowery2025}.
+
+This monograph applies parity-first, equal-budget CRN evaluation practices (\textcite{Powell2022}; \textcite{DeJans2025,DeJans2026}), classical right-censored Tobit EM demand recovery (\textcite{Tobin1958,Dempster1977}), two peer-reviewed open empirical datasets (\textcite{Chen2022JDMSOM} and \textcite{FreshRetailNet50K2025}), and documents the verification battery enforcing \code{mypy --strict}, Ruff, Hexagonal isolation, and 90 passing hermetic and Hypothesis property tests.
+
+\section{Core Architectural Decisions \& Verified Invariants}
+
+Table~\ref{tab:arch-decisions} organizes the system's core invariants by layer, linking operational intent to executable checks.
+
+\begingroup
+\footnotesize
+\begin{xltabular}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.0cm} L L}
+\caption{Core Architectural Decisions \& Enforcement Mechanisms}\label{tab:arch-decisions}\\
+\toprule
+\textbf{Layer} & \textbf{Design Decision} & \textbf{Verification / Enforcement} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Layer} & \textbf{Design Decision} & \textbf{Verification / Enforcement} \\
+\midrule
+\endhead
+Input Perimeter & Reject \code{bool}-as-\code{int}, \code{NaN}/\code{Inf}, unknown JSON fields, non-tier discounts, SQL/formula tokens, and bad postal codes before domain objects exist. & \code{order.py}, \code{order\_parser.py}, Pydantic \code{extra="forbid"}, parameterized SQL. \\
+\addlinespace[2pt]
+Network Topology & Keep \code{POOL\_0\_NATIONAL} ($z=0$) logically separate from Wuhan ($z=3$) on shared campus $g=2$ ($D_{0,3}=0.00$\,km, $h_0=0.08<h_z=0.15$). & \code{topology.py} and \code{test\_domain\_entities.py}. \\
+\addlinespace[2pt]
+GAAP Accounting & Single-source immutable \code{KallistoTariffSchedule}; principal ASC~606 net of 4\% returns, single end-of-hour holding accrual, ASC~330 NRV write-down, 0.00-cent closure. & \code{constants.py}, \code{gaap\_accounting\_service.py}. \\
+\addlinespace[2pt]
+Behavioral Anchor & Blend own price with rival flash undercut ($\eta=0.85$, $w_c=0.30$) so loss aversion ($\lambda=2.25$) activates under competitor markdowns. & \code{ReferencePriceState.\allowbreak update\_with\_market\_observation}. \\
+\addlinespace[2pt]
+Rationing \& Shield & Filter negative-margin tiers via \code{margin\_safe\_markdown\_tiers}; ration pool stock with KKT $a_z^*=\max(0,\min(Q_z,Q_z-\nu/w_z))$ and bounded Hamilton rounding. & \code{action\_shield.py}, \code{allotment\_domain.py}, Hypothesis property tests. \\
+\addlinespace[2pt]
+Policy Scaling & Exploit per-SKU separability so \code{CFA} and \code{VFA} score in $\mathcal{O}(|\mathcal{I}|)$ with bit-exact identical decisions ($15.5\times$/$24.5\times$ faster in the committed 20-SKU JSON; $21.7\times$/$28.1\times$ on cold-boost quiet runs). & \code{policies/cfa.py}, \code{policies/vfa.py}, regression test. \\
+\addlinespace[2pt]
+Fair Evaluation & Parity-first gate (Stage~1 transition check + Stage~2 non-tautological check before tuning), equal 4-point train-split budgets, Tobit EM \parencite{Tobin1958,Dempster1977}, single-shot \code{HeldOutVaultReferee}, tuned-simpler complexity gate. & \code{decision\_factory\_service.py}, \code{data/fixtures/}. \\
+\addlinespace[2pt]
+Stress \& Frontier & 5-world stress matrix (incl.\ flat-diurnal ablation) and network-wide mass-conservation overhang penalty across 14 ceteris-paribus + diagonal points. & \code{empirical\_guardrail\_frontier\_v1.json}. \\
+\addlinespace[2pt]
+Concurrency \& Audit & Sharded \code{CompareAndSet} OCC, checksum-first idempotency (HTTP~409), reverse $C_3\to C_2\to C_1$ saga rollback, fenced outbox, tip-bound SHA-256 chain. & \code{checkout\_saga\_service.py}, \code{duckdb\_adapter.py}. \\
+\addlinespace[2pt]
+Reproducibility & 37 vendored pure-Python leaf modules (\code{\_kernels/}), zero built-in \code{hash()} in \code{src/}, strict MyPy/Ruff CI, readiness gate locked (\code{prod=False}). & \code{make check}, \code{make audit}, GitHub Actions CI. \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\section{Theoretical Canon \& Vendored Kernel Binding}
+
+Project Kallisto bundles 37 pure-Python leaf modules under \code{kallisto\_flash\_pricing.\_kernels} (NumPy and SciPy only). Table~\ref{tab:canon-matrix} lists each discipline, its exact vendored path, and its runtime lifecycle (\code{CTRL} = closed-loop runtime, \code{API/AUDIT} = counterfactual endpoint or offline diagnostic, \code{ETL} = offline calibration).
+
+\begingroup
+\footnotesize
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{4.1cm} L >{\raggedright\arraybackslash}p{2.2cm}}
+\caption{Verified Theoretical Canon \& Vendored Kernel Matrix (\code{\_kernels.*})}\label{tab:canon-matrix}\\
+\toprule
+\textbf{Discipline (Reference)} & \textbf{Vendored Module / Symbol} & \textbf{Lifecycle} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Discipline (Reference)} & \textbf{Vendored Module / Symbol} & \textbf{Lifecycle} \\
+\midrule
+\endhead
+UMF 5-Tuple \parencite{Powell2022} & \code{core.powell\_core} (\code{SystemModel}, \code{Pre/PostDecisionState}) & \code{LIVE/CTRL} \\
+Bridging Contract \parencite{Powell2026} & \code{core.framing.DecisionFramingContract} & \code{LIVE/AUDIT} \\
+CAVE VFA \parencite{GodfreyPowell2001,GodfreyPowell2002} & \code{core.adp\_solvers.PiecewiseLinearCaveApproximator} & \code{KERN/CTRL} \\
+4 Policy Classes \parencite{Powell2022} & \code{core.policies.meta\_classes} (\code{PFA/CFA/VFA/DLA}) & \code{LIVE/CTRL} \\
+Prospect Pricing \parencite{Kahneman1979,Phillips2021} & \code{pricing\_domain.py} (market-anchored) & \code{LIVE/CTRL} \\
+EVE Pricing \parencite{Nagle2024} & \code{domains.composite\_indicators\_and\_eve\_pricing} & \code{API/AUDIT} \\
+Omnichannel \parencite{Lowery2025,Chopra2019} & \code{topology.py} + \code{umf\_engine.py} & \code{LIVE/CTRL} \\
+KKT Hamilton \parencite{Balinski1982} & \code{allotment\_domain.py} (exact KKT + integer mass) & \code{LIVE/CTRL} \\
+ASC 606 Principal \parencite{EY2026ASC606} & \code{domains.gaap\_principal\_agent} & \code{KERN/CTRL} \\
+ASC 330/ABC \parencite{Bhimani2023,Kieso2022} & \code{domains.gaap\_accounting} & \code{KERN/CTRL} \\
+HiGHS LP/MPC \parencite{HuangfuHall2018,Skiena2020} & \code{domains.optimization\_solvers.SciPyHiGHSSolver} & \code{KERN/CTRL} \\
+Bayesian OED \parencite{Huan2024,Chaloner1995} & \code{domains.optimal\_experimental\_design} & \code{KERN/CTRL} \\
+SMC Filter \parencite{Chopin2020} & \code{domains.sequential\_monte\_carlo.\allowbreak BootstrapParticleFilter} & \code{OFFLINE} \\
+Active Learning \parencite{Settles2012} & \code{domains.active\_learning.\allowbreak CensoredDemandActiveLearner} & \code{OFFLINE} \\
+Partial ID \parencite{Manski2003,Manski2023,Molinari2020} & \code{core.partial\_identification} & \code{API/AUDIT} \\
+Credibility \& SafeBayes \parencite{BuhlmannGisler2005,Grunwald2017,Knoblauch2022} & \code{domains.credibility\_and\_generalized\_bayes} & \code{OFFLINE} \\
+POT-GPD Risk \parencite{Coles2001,McNeil2015} & \code{domains.outlier\_analysis.\allowbreak ColesPeaksOverThresholdGPDFilter} & \code{KERN/SRE} \\
+Competing-Risk CIF \parencite{KaplanMeier1958,Collett2023} & \code{domains.survival\_analysis.KaplanMeierEstimator} & \code{OFFLINE} \\
+Switchback \parencite{Bojinov2023} & \code{domains.switchback\_design} & \code{API/AUDIT} \\
+SWITCH-DR \& G-ESS \parencite{Wang2017,Uehara2026,Martino2017} & \code{core.off\_policy\_evaluation} (\code{ContextualBanditOPEEvaluator}, \code{GeneralizedDiscrepancyESS}) & \code{OFFLINE} \\
+OT Drift \parencite{PeyreCuturi2019,Ramdas2017} & \code{infrastructure.monitoring.distribution\_shifts} & \code{KERN/SRE} \\
+Regret Scaling \parencite{Lattimore2020} & \code{flash\_campaign\_orchestrator.py} ($\alpha$ exponent) & \code{LIVE/AUDIT} \\
+Econometrics \parencite{Izenman2008,Johnson2013,Durbin2012,Wikle2019,Hyndman2018,Lohr2022} & PCA, \code{DynamicFactorModel}, VAR(1), \code{MinTShrinkReconciler} (synth.\ residuals), \code{ClusterSampler} & \code{KERN/ETL} \\
+Perimeter \parencite{King2019,Hardy1987} & \code{order\_parser.py} + Starlette \code{extra="forbid"} & \code{LIVE/CTRL} \\
+OCC CAS \& Saga \parencite{Kleppmann2017,Kleppmann2026,Petrov2019,GarciaMolina1987} & \code{checkout\_saga\_service.py} & \code{LIVE/CTRL} \\
+Hash Ledger \parencite{HaberStornetta1991} & \code{HaberStornettaHashChainLedger} (tip-bound) & \code{KERN/CTRL} \\
+SRE \& ChAP \parencite{Majors2022,Beyer2016,Beyer2018,Rosenthal2020} & \code{sre\_chaos\_service.py} & \code{LIVE/CTRL} \\
+Parity-First CRN Eval \parencite{DeJans2025,DeJans2026} & \code{core.decision\_factory\_protocol}; \code{domains.decision\_factory\_inventory} & \code{KERN/AUDIT} \\
+\bottomrule
+\end{xltabular}
+\endgroup
+
+\section{Architecture, Concurrency \& 45-Table Analytical Spine}
+
+\begingroup\emergencystretch=2em
+\textbf{Hexagonal Isolation:} Both \code{src/kallisto\_flash\_pricing/core/} and \code{application/} maintain zero imports from \code{infrastructure/}. Eight Starlette routes (\path{/health/live}, \path{/health/ready}, \path{/v1/health/sre}, \path{/v1/orders/checkout}, \path{/v1/macro/commit}, \path{/v1/tournament/run}, \path{/v1/counterfactual/evaluate}, \path{/v1/ledger/verify}) validate payloads via closed Pydantic~v2 schemas (\code{ConfigDict(extra="forbid")}) and map domain faults deterministically to HTTP \code{200/409/422/503}.
+
+\textbf{DuckDB Spine (\code{migrations 001 + 002 + 003}):} Migration \code{001\_initial\_schema.sql} establishes 31 domain/operational tables plus \code{schema\_migrations} (32 total; checksum immutable). Migration \code{002} adds four SQL \code{CHECK}-constrained tables (\code{acl\_idempotency\_keys}, \code{integration\_outbox}, \code{policy\_model\_releases}, \code{switchback\_ope\_evaluations}; checksum immutable). Forward Migration \code{003\_empirical\_bronze\_staging.sql} adds nine lossless Bronze and provenance tables (seven \code{bronze\_jd\_*} tables, \code{bronze\_frn50k\_hourly\_summary}, and \code{empirical\_ingestion\_runs}), yielding \textbf{44 analytical/operational tables (45 total, 109~MiB on disk)}.
+
+\textbf{OCC Shards, 4-Step Saga \& Tip-Bound Ledger:} Incoming checkouts execute checksum-first idempotency lookup, acquire soft-holds via consistent-hash \code{CompareAndSet}, invoke Payment $\to$ WMS $\to$ Carrier with exact reverse compensation ($C_3 \to C_2 \to C_1$) upon fault, emit events via \code{FencedTransactionalOutboxCoordinator}, and seal the tip-bound \code{HaberStornettaHashChainLedger} \parencite{HaberStornetta1991,Kleppmann2026}.
+\endgroup
+
+\section{Empirical \& Synthetic Parity-First CRN Benchmarks}
+
+\begin{provenancebox}[Benchmark Provenance, Volume Normalization \& Rival-Crash Overlay Disclosure]
+\small
+Empirical benchmarks combine \textbf{JD.com MSOM 2020} \parencite{Chen2022JDMSOM} (549,989 raw / 258,659 1P clean orders, 31 campaign days, empirical cross-DC fallback $0.3489 \to \mathrm{Beta}(3.49, 6.51)$, 98.96\% ASC~606 dispatch rate, \textbf{0 empirical rival scrapes}) and \textbf{FreshRetailNet-50K} \parencite{FreshRetailNet50K2025} (116.4M store-hours, 24.73\% OOS rate, Tobit EM uplift $1.4713\times$ Gauss / $1.3862\times$ \code{log1p} Log-Normal). To match the stylized 24h flash-sale testbed, each Hero SKU is volume-normalized to 280 units (160 Pool~0 + $5\times 24$ regional zones) with base rates scaled around 1.45/zone/h preserving JD.com regional share and elasticity; hourly diurnal shape is transferred cross-vertical from FRN-50K. \textbf{Synthetic rival-crash stress overlay:} odd-indexed campaigns (\code{c\_idx \% 2 == 1}, 50\% of empirical tournament and frontier paths) inject synthetic $-35\%$ rival price crashes at $t=10$. \textbf{All policies share equal 4-point train-split tuning budgets inside \code{HeldOutVaultReferee}.} The production readiness gate keeps \code{production\_capitalization\_unlocked = False}.
+\end{provenancebox}
+
+\subsection{\texorpdfstring{Empirical 5-SKU ($31\times 24\,\text{h}$, 10 Train), 20-SKU ($10\times 24\,\text{h}$) \& Synthetic ($6\times 24\,\text{h}$)}{Empirical 5-SKU (31x24h, 10 Train), 20-SKU (10x24h) and Synthetic (6x24h)}}
+
+\begin{table}[htbp]
+\centering
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\caption{Empirical 5-SKU Tournament (10 Train / 31 Sealed Held-Out, Seed 2026)}
+\label{tab:emp5}
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Policy} & \textbf{Class} & \textbf{Net GAAP} & \textbf{Rec.\ Rev.} & \textbf{SellThr} & \textbf{p95 Over.} & \textbf{Erode} & \textbf{Mac p99} & \textbf{Mic p99} \\
+ & & \textbf{(CNY)} & \textbf{(CNY)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\us)} & \textbf{(\us)} \\
+\midrule
+Clairvoyant Oracle & UB & 69,552.65 & --- & --- & --- & --- & --- & --- \\
+\textbf{LP-CFA} ($\theta^*=0.85$) & DLA & \textbf{56,042.50} & 146,507.48 & 82.13 & 28.82 & 21.67 & 73,051.9 & 90.6 \\
+ParametricMarkupCFA & CFA & 44,295.41 & 139,203.46 & 87.62 & 18.93 & 25.02 & 1,974.8 & 90.6 \\
+CaveInventoryVFA & VFA & 41,556.44 & 124,952.96 & 70.90 & 35.43 & 27.38 & 632.8 & 90.6 \\
+StaticMarkdownPFA & PFA & 12,513.79 & 114,117.72 & 98.25 & 3.93 & 38.28 & 161.4 & 90.6 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\caption{Empirical 20-SKU (10 Held-Out) \& Synthetic 5-SKU (6 Held-Out) Tournaments}
+\label{tab:emp20-syn}
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Suite / Policy} & \textbf{Class} & \textbf{Net GAAP} & \textbf{SellThr} & \textbf{p95 Over.} & \textbf{Erode} & \textbf{Mac p99} & \textbf{Mic p99} \\
+ & & \textbf{(CNY)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\us)} & \textbf{(\us)} \\
+\midrule
+20-SKU Oracle & UB & 231,340.06 & --- & --- & --- & --- & --- \\
+20-SKU \textbf{LP-CFA} ($\theta^*=0.85$) & DLA & \textbf{185,249.58} & 82.18 & 25.74 & 21.19 & 197,688.1 & 73.1 \\
+20-SKU ParametricMarkupCFA & CFA & 149,582.96 & 87.16 & 17.51 & 30.68 & 6,008.3 & 73.1 \\
+20-SKU CaveInventoryVFA & VFA & 139,782.67 & 72.88 & 32.12 & 26.71 & 2,457.1 & 73.1 \\
+20-SKU StaticMarkdownPFA & PFA & 35,883.54 & 97.16 & 4.80 & 37.79 & 408.8 & 73.1 \\
+\addlinespace[3pt]
+Synth Oracle & UB & 115,238.09 & --- & --- & --- & --- & --- \\
+Synth \textbf{LP-CFA} ($\theta^*=1.25$) & DLA & \textbf{91,020.09} & 87.79 & 21.75 & 21.14 & 44,337.7 & 34.7 \\
+Synth CaveInventoryVFA & VFA & 83,547.21 & 98.39 & 3.79 & 27.69 & 584.2 & 34.7 \\
+Synth ParametricMarkupCFA & CFA & 78,467.43 & 99.86 & 0.46 & 25.01 & 1,559.3 & 34.7 \\
+Synth StaticMarkdownPFA & PFA & 74,529.15 & 99.92 & 0.34 & 35.91 & 205.0 & 34.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Principal Findings:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{LP-to-CFA Hybrid Dominance:} With $\theta_{\text{buffer}}=0$, \code{RollingHorizonDLA} earns only CNY~11,036.83 (5-SKU), CNY~37,057.90 (20-SKU), and CNY~45,105.18 (synthetic). Adding $\theta_{\text{buffer}}^*$ converts it to \code{RecedingHorizon\allowbreak LP\_CFA}, closing \textbf{76.3\%} (5-SKU), \textbf{76.4\%} (20-SKU), and \textbf{40.5\%} (synthetic) of the reachable EVPI gap.
+    \item \textbf{Equal Tuning \& Margin Shield:} Equal 4-point tuning boosts \code{CaveInventoryVFA} by +4,482.93~CNY ($+12.09\%$) empirically and +4,928.67~CNY ($+6.27\%$) synthetically. Wiring \code{margin\_safe\_markdown\_tiers} blocks negative-margin $-40\%$ pricing on JD.com SKU \code{3c79df1d80}, lifting \code{StaticMarkdownPFA} by +1,346.72~CNY ($+12.06\%$).
+    \item \textbf{Honest Parity-First Checks (Before Tuning):} Stage~1 (\code{DETERMINISTIC\_TRANSITION\_REPLAY\_CHECK}) verifies independent transition consistency ($0.0$ error; JD.com lacks hourly warehouse ledgers for ERP replay). On empirical 5-SKU (\code{EMPIRICAL\_JD\_31DAY\_REVENUE}), Stage~2 flags \code{EXOGENOUS\_W\_OR\_POLICY\_ENCODING\_MISMATCH} ($\mathrm{PIT}=0.000$): scaled real JD.com 31-day median gross revenue is \textbf{CNY~142,898.00} versus simulated PFA mean \textbf{CNY~118,872.62}, compounding milder real JD.com discounting with the 50\% odd-day synthetic $-35\%$ rival-crash overlay absent from 2018 JD.com logs. On 20-SKU ($n=5$ matched 2-campaign mixed-regime OOS blocks), Stage~2 passes cleanly ($\mathrm{PIT}=0.600$, CNY~35,621.35 vs.\ 35,883.54). On synthetic 5-SKU ($n=3$ matched mixed-regime blocks), the independent draw (CNY~63,699.29 vs.\ 74,529.15) hits boundary $\mathrm{PIT}=1.000$, where $n=3$ order-statistic granularity carries $P=0.25$ per tail. Complexity promotion checks \code{LP-CFA} against the \emph{best tuned simpler policy} (tuned \code{ParametricMarkupCFA} empirically; tuned \code{CaveInventoryVFA} synthetically).
+    \item \textbf{5-World Stress \& FRN-50K Ablation:} \code{LP-CFA} wins all 5 stress worlds with zero ranking flips (max regret 33.15\% 5-SKU, 33.00\% 20-SKU, 30.04\% synthetic). Replacing FRN-50K with a flat diurnal curve (\code{no\_frn50k\_transfer\_flat\_diurnal}) boosts \code{StaticMarkdownPFA} from CNY~13,144 to CNY~41,112 ($3.1\times$, 5-SKU) and CNY~36,765 to CNY~139,885 ($3.8\times$, 20-SKU), exposing rigid-ladder panic cuts during FRN-50K's overnight lull.
+    \item \textbf{Dual-Timescale Latency \& $\mathcal{O}(|\mathcal{I}|)$ Separable Refactor:} Pure-core micro-checkout \code{p99} in the committed sequential tournament fixtures is \textbf{34.7--90.6~\us} across 48 cold post-LP samples (25.6~\us\ frontier; ${\sim}5.9$~\us\ warmed median; $16\times$--$58\times$ below the $1{,}500\,\text{\us}$ SLA). Single-host \code{perf\_counter()} wall-clock timings vary with CPU frequency and GC jitter (an earlier quiet-CPU boost run captured in the architecture overview diagram recorded 26.0--34.5~\us, 4.3\,ms CFA, and 2.1\,ms VFA). Refactoring \code{ParametricMarkupCFA} and \code{CaveInventoryVFA} from $\mathcal{O}(|\mathcal{I}|^2)$ to exact separable $\mathcal{O}(|\mathcal{I}|)$ scoring preserves exact decisions while cutting committed 20-SKU macro \code{p99} by \textbf{15.5$\times$} (CFA: $93.4 \to 6.0$\,ms, $3.0\times$ from 5 to 20 SKUs) and \textbf{24.5$\times$} (VFA: $60.1 \to 2.5$\,ms, $3.9\times$ from 5 to 20 SKUs), reaching $21.7\times$/$28.1\times$ on cold-boost quiet runs.
+\end{enumerate}
+
+\subsection{\texorpdfstring{14-Point Lagrangian Guardrail Efficient Frontier (5-SKU Empirical, $10\times 24\,\text{h}$)}{14-Point Lagrangian Guardrail Efficient Frontier (5-SKU Empirical, 10x24h)}}
+
+Table~\ref{tab:frontier} reports the unconfounded 14-point network-wide Lagrangian sweep (\code{empirical\_guardrail\_frontier\_v1.json}; 50\% odd-day synthetic $-35\%$ rival-crash overlay). Holding $\lambda_{\text{overhang}}=50$ fixed isolates the pure ceteris-paribus effect of $\lambda_{\text{brand}}$: on \code{RecedingHorizonLP\_CFA}, raising $\lambda_{\text{brand}}$ from $0$ to $250$ and $600$ recovers \textbf{+CNY~4,572.45} and \textbf{+CNY~4,805.52} while trimming erosion from $30.13\%$ to $25.72\%$ and $23.62\%$, \emph{at the cost of p95 overhang rebounding above the $4.0\%$ ceiling} ($1.48\% \to 9.45\% \to 10.81\%$; diagonal $(80,250)$ and $(120,600)$ sit at $4.31\%$ and $5.42\%$). \textbf{On \code{ParametricMarkupCFA}, $(50,250)$, $(50,600)$ (+7.80\% Net GAAP), and $(120,600)$ (+7.00\%) strictly Pareto-dominate $(0,0)$ across all four metrics simultaneously}, confirming that the multi-hour overhang and horizon-projected brand terms act as a superior surrogate value basis relative to the myopic $(0,0)$ CFA score. Nevertheless, the joint triple hurdle ($\mathrm{ST}\ge 96\%$, $\mathrm{OH}_{95}\le 4\%$, erosion $\le 18\%$) lies beyond the current unit-economics Pareto frontier under $-35\%$ rival shocks.
+
+\begin{table}[htbp]
+\centering
+\begingroup
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\caption{14-Point Ceteris-Paribus \& Diagonal Guardrail Efficient Frontier (\code{empirical\_guardrail\_frontier\_v1.json})}
+\label{tab:frontier}
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Policy} & \textbf{Slice} & $\lambda_{\text{over}}$ & $\lambda_{\text{brand}}$ & \textbf{Net GAAP} & \textbf{SellThr} & \textbf{p95 Over.} & \textbf{Erode} \\
+ & & & & \textbf{(CNY)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} \\
+\midrule
+\code{RecedingHorizonLP\_CFA} & base & 0.0 & 0.0 & \textbf{55,773.08} & 81.48 & 28.45 & \textbf{21.67} \\
+\code{RecedingHorizonLP\_CFA} & overhang & 20.0 & 0.0 & 54,994.10 & 95.09 & 8.94 & 28.95 \\
+\code{RecedingHorizonLP\_CFA} & overhang & 50.0 & 0.0 & 48,115.20 & \textbf{99.37} & \textbf{1.48} & 30.13 \\
+\code{RecedingHorizonLP\_CFA} & ceteris-p. & 50.0 & 250.0 & 52,687.65 & 95.86 & 9.45 & 25.72 \\
+\code{RecedingHorizonLP\_CFA} & ceteris-p. & 50.0 & 600.0 & 52,920.72 & 95.37 & 10.81 & 23.62 \\
+\code{RecedingHorizonLP\_CFA} & diagonal & 80.0 & 250.0 & 50,830.97 & 98.03 & 4.31 & 28.21 \\
+\code{RecedingHorizonLP\_CFA} & diagonal & 120.0 & 600.0 & 49,893.83 & 97.86 & 5.42 & 26.62 \\
+\addlinespace[3pt]
+\code{ParametricMarkupCFA} & base & 0.0 & 0.0 & 43,919.17 & 87.15 & 19.73 & 25.02 \\
+\code{ParametricMarkupCFA} & overhang & 20.0 & 0.0 & 43,343.17 & 92.27 & 11.07 & 30.59 \\
+\code{ParametricMarkupCFA} & overhang & 50.0 & 0.0 & 42,674.85 & 93.43 & 9.87 & 31.61 \\
+\code{ParametricMarkupCFA} & ceteris-p. & 50.0 & 250.0 & 47,026.39 & 89.61 & 16.56 & 24.31 \\
+\code{ParametricMarkupCFA} & ceteris-p. & 50.0 & 600.0 & \textbf{47,345.62} & 89.03 & 17.68 & \textbf{23.99} \\
+\code{ParametricMarkupCFA} & diagonal & 80.0 & 250.0 & 46,865.84 & 90.23 & 15.50 & 26.37 \\
+\code{ParametricMarkupCFA} & diagonal & 120.0 & 600.0 & 46,993.25 & 89.71 & 16.65 & 24.40 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\section{SRE Burn-Rate Gates, ChAP Chaos \& Audit Battery}
+
+\code{KallistoSREBurnRateGate} monitors 27-field \code{KallistoTelemetryEvent} records using Beyer multi-window burn rates ($14.4\times$ 5m/1h page, $6.0\times$ 30m/6h ticket, $1.5\times$ warning), tripping automatically to margin-safe \code{StaticMarkdownPFA} when error budgets breach \parencite{Beyer2018,Majors2022}. The ChAP chaos runner (\code{KallistoChAP\-ChaosRunner}) executes four controlled fault scenarios (bot-burst contention, 50\% carrier outage Saga cleanup, $-35\%$ competitor crash, and ledger tamper detection), achieving \textbf{4/4 invariant preservation} versus \textbf{0/4} on the unshielded negative control \parencite{Rosenthal2020}.
+
+Five release checks remain permanently enforced: (1) zero external private-repository imports, (2) hexagonal purity on \code{core/} and \code{application/}, (3) zero built-in \code{hash()} in \code{src/}, (4) exact 0.00-cent GAAP P\&L closure, and (5) fail-closed production readiness gate (90 hermetic tests green).
+
+\section*{Public Release Notice}
+All runtime primitives are vendored under \code{src/kallisto\_flash\_pricing/\_kernels/} so this repository reproduces standalone with zero external private dependencies. Internal local paths and workspace audit artifacts are excluded from this public edition.
+
+\printbibliography[title={References}]
+\end{document}

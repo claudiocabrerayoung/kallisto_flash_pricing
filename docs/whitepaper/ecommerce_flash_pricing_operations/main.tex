@@ -1,0 +1,252 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.95in,headheight=14pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[table]{xcolor}
+\definecolor{opsPrimary}{RGB}{17,58,107}
+\definecolor{opsAccent}{RGB}{4,120,87}
+\definecolor{opsSlate}{RGB}{65,78,94}
+\definecolor{opsBg}{RGB}{236,253,245}
+\definecolor{opsWarnBg}{RGB}{255,248,236}
+\definecolor{opsWarnBorder}{RGB}{194,120,14}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+\newtcolorbox{execbox}[1][Executive Provenance Summary]{
+  colback=opsWarnBg,
+  colframe=opsWarnBorder,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small,
+  title={#1},
+  breakable
+}
+
+\newtcolorbox{sopbox}[1][War-Room Protocol]{
+  colback=opsBg,
+  colframe=opsAccent,
+  coltitle=white,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small,
+  title={#1},
+  breakable
+}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{opsPrimary}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\large\bfseries\color{opsAccent}}{\thesubsection}{0.6em}{}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{opsSlate}\textit{Project Kallisto — Monograph II: Executive \& Flash Operations Playbook}}
+\fancyhead[R]{\small\color{opsSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\addbibresource{referencias.bib}
+
+\usepackage{csquotes}
+\usepackage[hidelinks,colorlinks=true,linkcolor=opsPrimary,citecolor=opsAccent,urlcolor=opsAccent]{hyperref}
+
+\hypersetup{
+  pdftitle={Project Kallisto: Executive and Flash-Sale Operations Playbook},
+  pdfauthor={Claudio Cesar Cabrera Young},
+  pdfsubject={Plain-Language E-Commerce Operations, Compliance, Runbooks, War-Room SOP}
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \singlespacing
+    \centering
+    \vspace*{0.6cm}
+    {\small\bfseries\color{opsAccent} STOCHASTIC OPTIMIZATION ARCHITECTURE SERIES \textperiodcentered{} MONOGRAPH II OF III\par}
+    \vspace{0.35cm}
+    {\LARGE\bfseries\color{opsPrimary} Project Kallisto: Executive and Flash-Sale Operations Playbook\par}
+    \vspace{0.3cm}
+    {\large\bfseries Plain-Language Governance, Five-Echelon Fulfillment Rhythm, Legal Reference-Price Compliance, Twelve Shock Scenarios, and Sub-Minute War-Room Runbooks\par}
+    \vspace{0.6cm}
+
+    \begin{tabular}{rl}
+        \textbf{Audience:} & Merchandising, Finance, Legal, Site Reliability, and Operations Leads \\
+        \textbf{Notation Rule:} & Strictly Zero-Equation Executive Edition (Plain Language Only) \\
+        \textbf{Author:} & Claudio C\'esar Cabrera Young \\
+        \textbf{Date:} & December 2026 \\
+    \end{tabular}
+
+    \vspace{0.9cm}
+    \begin{execbox}[Inline Scope \& Readiness Guide for Business Leaders]
+    \small
+    Every capability in this playbook carries an explicit readiness badge:
+    \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+        \item \textbf{[LIVE]:} Implemented, verified by 90 automated checks, and executable today in the repository.
+        \item \textbf{[VENDORED KERNELS]:} Powered by 37 self-contained statistical, optimization, and accounting modules bundled directly inside the repository so anyone can install and run checks without private external packages.
+        \item \textbf{[OPEN BENCHMARK / LIVE PROD GATED]:} Historical public records from JD.com and FreshRetailNet-50K are loaded locally for transparent stress testing, with zero competitor price scrapes. Live 2026+ merchant records remain required before the release gate permits real capital deployment.
+    \end{itemize}
+    \end{execbox}
+
+    \vfill
+    {\small\color{opsSlate} Companion Volumes: Monograph~I (\textit{Technical \& Empirical Whitepaper}) and Monograph~III (\textit{Mathematical, Statistical \& Economic Foundations}).\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\newpage
+
+\section{Why Project Kallisto Exists}
+
+A 24-hour flagship flash sale forces merchandising and fulfillment teams to balance two opposing financial hazards simultaneously. Cutting prices too aggressively early in the day destroys margin and teaches shoppers to distrust regular list prices \parencite{Phillips2021,Nagle2024}. Holding prices too rigid leaves unsold stock at midnight that must be written down to salvage value under inventory accounting rules \parencite{Kieso2022,Bhimani2023}.
+
+Project Kallisto resolves this tension by separating campaign leadership into two calm, predictable clocks \textbf{[LIVE]}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{The Hourly Strategy Clock:} Once every hour, merchandising reviews regional inventory balance, rival price moves, and shopper pace, then locks a clean discount tier chosen from five approved steps: zero, ten, twenty, thirty, or forty percent off list price. Once locked, prices never climb upward mid-campaign.
+    \item \textbf{The Second-by-Second Checkout Clock:} During every second inside that hour, automated checkout protection routes each shopper order to the nearest regional warehouse or, when permitted, falls back to the national reserve pool, completing payment, warehouse pick reservation, and carrier dispatch safely with zero overselling.
+\end{itemize}
+
+\section{Five Operational Echelons}
+
+Project Kallisto maps physical inventory across six logical buckets aligned to five regional fulfillment hubs plus one co-located national reserve pool \textbf{[LIVE]} \parencite{Chopra2019,Lowery2025}. Table~\ref{tab:echelons} summarizes each echelon in plain business terms.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Physical and Virtual Fulfillment Network Echelons}
+\label{tab:echelons}
+\begin{tabularx}{\textwidth}{l l X l}
+\toprule
+\textbf{Echelon} & \textbf{Logical Node} & \textbf{Operational Role in a 24-Hour Sale} & \textbf{Status} \\
+\midrule
+Tier 0 Reserve & National Pool (Wuhan) & Shared low-holding-cost reserve pool absorbing regional stockouts when shoppers accept slower fallback delivery. & [LIVE] \\
+\addlinespace[3pt]
+Tier 1 North   & Beijing Warehouse     & Serves northern shoppers at low local pick and shipping cost. & [LIVE] \\
+\addlinespace[3pt]
+Tier 2 East    & Shanghai Warehouse    & Serves high-density eastern metropolitan demand. & [LIVE] \\
+\addlinespace[3pt]
+Tier 3 Central & Wuhan Warehouse       & Co-located physically with the National Reserve Pool (zero transfer distance). & [LIVE] \\
+\addlinespace[3pt]
+Tier 4 South   & Shenzhen Warehouse    & Serves southern e-commerce cluster and coastal shoppers. & [LIVE] \\
+\addlinespace[3pt]
+Tier 5 West    & Chengdu Warehouse     & Serves western regional demand with balanced buffer protection. & [LIVE] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Exact whole-unit replenishment moves stock from the National Reserve Pool into the five regional hubs using largest-remainder fair rationing so warehouses never receive fractional items or phantom inventory \parencite{Balinski1982}.
+
+\section{Legal Pricing, Accounting Truth \& Brand Governance}
+
+Three legal and financial guardrails protect brand equity and statutory reporting \textbf{[LIVE + VENDORED]}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Monotonic Markdown and Reference-Price Compliance:} Under Federal Trade Commission deceptive-pricing principles and European Omnibus transparency norms, promotional markdowns must reference verifiable historical list prices rather than fabricated spikes. Kallisto enforces strictly non-increasing prices during a live flash event, caps any single-hour drop at twenty percentage points, and tracks shopper reference-price erosion continuously against an eighteen percent ceiling.
+    \item \textbf{Minimum Advertised Price (MAP) \& Margin Honesty:} Every proposed discount passes an independent pre-commit shield that computes honest unclamped unit contribution after expected returns, product cost, picking, and shipping. Negative-margin clearance requires explicit executive sign-off rather than hidden silent floors.
+    \item \textbf{Principal Revenue Recognition (ASC 606 and ASC 330):} Kallisto acts as a legal Principal holding inventory risk \parencite{EY2026ASC606}. Checkout payment holds sit in contract liability rather than inflating top-line revenue. Revenue counts strictly after carrier manifest dispatch, while hourly warehouse holding costs accrue once per hour rather than once per checkout second. Any unsold midnight inventory is written down transparently to net realizable salvage value.
+\end{enumerate}
+
+\section{Twelve Exogenous Operational Shocks}
+
+Operators monitor twelve distinct real-world disruptions that can hit a live 24-hour flash sale \textbf{[LIVE + VENDORED]} \parencite{Powell2026}:
+\begin{table}[htbp]
+\centering
+\small
+\caption{Catalog of Twelve Exogenous Flash-Sale Shocks and Defenses}
+\label{tab:shocks}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Code} & \textbf{Shock Family} & \textbf{Operational Defense in Kallisto} \\
+\midrule
+W01 & Launch-hour traffic surge & Bimodal urgency pacing and sharded atomic stock holds \\
+W02 & Automated bot checkout bursts & Strict order quantity caps (one to ten units) and tail-risk filtering \\
+W03 & Competitor flash undercut & Market-anchored reference tracking and bounded markdown response \\
+W04 & Stockout-censored demand & Active-learning and particle beliefs avoid underestimating lost shoppers \\
+W05 & Regional fulfillment imbalance & Hourly fair integer water-filling from the National Pool \\
+W06 & Fallback delivery refusal & Shopper consent flag routes only willing buyers to National Pool \\
+W07 & Payment authorization decline & Immediate release of reserved stock with zero dangling holds \\
+W08 & Warehouse pick-slot exhaustion & Reverse-order void of payment hold and release of stock reservation \\
+W09 & Carrier manifest outage & Full three-step reverse compensation preserving inventory accuracy \\
+W10 & Duplicate webhook replay & Checksum-first idempotency cache rejects mismatched payloads cleanly \\
+W11 & Stale leader zombie writes & Monotonic fencing tokens block late writes from superseded coordinators \\
+W12 & Tampered audit ledger record & Hash-linked chain verification halts writes upon any checksum mismatch \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Sub-Minute War-Room SOP \& Four Runbooks}
+
+\begin{sopbox}[Sub-Sixty-Second War-Room Triage Procedure]
+\small
+\textbf{Seconds 0 to 15:} Confirm whether the alert is an automated circuit break (red page) or a slower budget warning (amber ticket) on the health endpoint. Check whether checkouts continue flowing under the safe static fallback policy. \\
+\textbf{Seconds 15 to 35:} Inspect three numbers: current checkout latency (target under 1,500 microseconds), percentage of compensated sagas, and ledger integrity status (valid or invalid). \\
+\textbf{Seconds 35 to 60:} Match the signature to Runbooks RB-01 through RB-04 below, declare the owning incident lead, and freeze manual discount overrides until recovery is verified.
+\end{sopbox}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Operational Runbooks RB-01 through RB-04}
+\label{tab:runbooks}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+\textbf{Runbook} & \textbf{Trigger Signature} & \textbf{Immediate Action and Exit Gate} \\
+\midrule
+RB-01 & Rapid error-budget burn (fourteen point four times ceiling) or checkout latency above 1,500 microseconds. & Automated fallback locks onto the conservative static ladder policy \textbf{[LIVE]}. Resume adaptive pricing only after sustained healthy latency and recovered error budget. \\
+\addlinespace[3pt]
+RB-02 & Elevated payment, warehouse, or carrier compensation rate or repeated duplicate-key conflicts. & Confirm zero dangling soft-hold units across all six inventory buckets and inspect downstream partner outage rates. Close when carrier faults drop below one percent. \\
+\addlinespace[3pt]
+RB-03 & Hash-chain ledger verification returns invalid status. & Halt all ledger writes immediately, preserve the affected database snapshot for forensic audit, restore the last verified backup, and re-verify chain integrity before reopening traffic. \\
+\addlinespace[3pt]
+RB-04 & Severe rival price crash (thirty-five percent drop) or distribution-drift warning. & Review reference-price erosion against the eighteen percent brand ceiling, confirm monotonic ladder compliance, and allow campaign to close cleanly to salvage valuation if erosion breaches policy. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{What Leadership Can Trust Today vs. What Remains Gated}
+
+We tested our pricing and inventory engine on two real public retail datasets \parencite{Chen2022JDMSOM,FreshRetailNet50K2025} using parity-first, equal-budget evaluation practices consistent with \textcite{Powell2022} and \textcite{DeJans2025,DeJans2026}: over half a million historical JD.com orders across thirty-one campaign days and over one hundred million store-hours from FreshRetailNet-50K showing stockouts roughly one-quarter of the time. Simulator checks ran before tuning, all four competing strategies received equal tuning budgets on separate training days before facing sealed evaluation days, each candidate was checked against the strongest tuned simpler rule rather than an untuned default, and every policy was shielded against recommending negative-margin discounts \textbf{[LIVE]}.
+
+Across both five-item (thirty-one sealed campaigns) and twenty-item (ten sealed campaigns) open-benchmark trials, which also inject synthetic thirty-five percent rival price crashes on half of all campaign days to test severe competition, our tuned hybrid six-hour planning strategy led every alternative. It delivered roughly fifty-six thousand Chinese Yuan per campaign on five items (versus roughly twelve thousand five hundred for the margin-safe static rule) and roughly one hundred eighty-five thousand Chinese Yuan on twenty items (versus roughly thirty-six thousand for the static rule), winning all five stress scenarios including a severe rival price crash, a twenty-percent carrier outage, and a flat-traffic check. Checkout protection completed under one hundred microseconds (roughly thirty-five to ninety-one microseconds across cold tournament checks, and roughly twenty-six microseconds on the frontier sweep), more than sixteen times faster than our 1,500-microsecond budget.
+
+Importantly, three honest findings protect leadership from over-claiming. First, our independent revenue sanity check showed that real historical JD.com sellers discounted more cautiously than a rigid linear rule, confirming why adaptive buffer tuning matters (while recognizing that the simulated stress test adds rival-crash shocks absent from historical JD.com records). Second, our trade-off sweep showed that forcing nearly all stock to sell (above ninety-nine percent, leaving under two percent unsold) costs roughly seven thousand seven hundred Chinese Yuan per five-item campaign and pushes perceived discount erosion above thirty percent. Adding a brand-protection brake recovers roughly four thousand six hundred to four thousand eight hundred Yuan (or roughly two thousand seven hundred Yuan when paired with a tighter overhang weight) and pulls erosion back toward twenty-four percent, though unsold overhang rebounds above the four-percent ceiling (roughly four point three to ten point eight percent). Third, adding those same forward overhang and brand guardrails to the simpler score-based pricing rule improved all four business outcomes simultaneously, raising profit by nearly eight percent while cutting both leftover stock and brand erosion. Because these historical datasets lack live 2026 competitor price scrapes and represent normalized campaign sizes, and because hitting ninety-six percent sell-through, four percent overhang, and eighteen percent brand erosion simultaneously sits outside current unit economics under thirty-five percent rival crashes, leadership should revisit salvage and margin assumptions or the eighteen-percent brand ceiling before production launch. Meanwhile, the executive release gate keeps real capital locked off until thirty live merchant campaigns clear all checks.
+
+\section{Acronym Glossary}
+
+\begin{description}[leftmargin=3.5cm,style=nextline,itemsep=2pt]
+    \item[ABC] Activity-Based Costing separating picking, shipping, and holding drivers per order.
+    \item[ASC 330] United States accounting standard for inventory valuation and lower-of-cost-or-salvage write-downs.
+    \item[ASC 606] United States accounting standard governing when principal revenue may be recognized.
+    \item[CAS] Compare-And-Swap optimistic reservation preventing overselling under parallel checkouts.
+    \item[CFA] Cost Function Approximation: tuned score-based pricing rule balancing margin, pace, and brand protection.
+    \item[ChAP] Chaos Automation Platform controlled fault-injection testing.
+    \item[CRN] Common Random Numbers fair replay testing competing strategies on identical shopper demand scenarios.
+    \item[DLA] Direct Lookahead Approximation: rolling multi-hour planner optimizing forward over remaining inventory.
+    \item[EVSI] Expected Value of Sample Information: value of acquiring real operational evidence before committing capital (zero on synthetic runs).
+    \item[Readiness Gate] Executive release gate separating synthetic runs, open historical benchmarks, and live production capitalization (remains locked until live merchant telemetry connects).
+    \item[LP-CFA] Hybrid Linear-Program Cost Function Approximation combining a rolling six-hour plan with a tuned continuation buffer.
+    \item[MAP] Minimum Advertised Price commercial brand-protection agreement.
+    \item[NRV] Net Realizable Value: distressed post-campaign salvage valuation assigned to unsold midnight inventory.
+    \item[OCC] Optimistic Concurrency Control without long database locks.
+    \item[OPE] Off-Policy Evaluation checking proposed strategies against logged historical decisions.
+    \item[PFA] Policy Function Approximation: simple, fast velocity-based fallback ladder rule.
+    \item[SLA/SLI/SLO] Service Level Agreement, Indicator, and Objective defining measurable reliability targets.
+    \item[SOP] Standard Operating Procedure followed by incident commanders during live flash events.
+    \item[Tobit] Statistical de-censoring method recovering true shopper demand lost during stockout hours.
+    \item[VFA] Value Function Approximation: learned concave curve pricing the remaining value of each unit kept in stock.
+\end{description}
+
+\printbibliography[title={References}]
+\end{document}

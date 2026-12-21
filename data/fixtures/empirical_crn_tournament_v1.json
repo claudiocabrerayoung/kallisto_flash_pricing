@@ -1,0 +1,509 @@
+{
+  "dataset_label": "EMPIRICAL_OPEN_BENCHMARK_JD_MSOM_2020_FRN50K",
+  "is_synthetic_calibration": false,
+  "seed": 2026,
+  "campaigns": 31,
+  "horizon_hours": 24,
+  "oracle_mean_net_gaap_cny": 69552.6462967742,
+  "champion_policy_name": "RollingHorizonDLA",
+  "evpi_cny": 13510.141941935486,
+  "vss_vs_pfa_cny": 43528.70983870968,
+  "regret_scaling_alpha": 1.0598682795495915,
+  "rows": [
+    {
+      "policy_name": "StaticMarkdownPFA",
+      "policy_class": "PFA",
+      "campaigns": 31,
+      "mean_net_gaap_cny": 12513.794516129034,
+      "mean_recognized_revenue_cny": 114117.71612903227,
+      "mean_sell_through": 0.9824654377880183,
+      "p95_overhang_ratio": 0.039285714285714285,
+      "max_reference_erosion": 0.38281879194630875,
+      "mean_regret_vs_oracle_cny": 57038.85178064516,
+      "p50_macro_decision_latency_us": 49.16199998206139,
+      "p95_macro_decision_latency_us": 117.14670006313102,
+      "p99_macro_decision_latency_us": 161.43761998591842,
+      "max_macro_decision_latency_us": 327.8510000654933,
+      "p99_micro_checkout_latency_us": 90.64419995638679
+    },
+    {
+      "policy_name": "ParametricMarkupCFA",
+      "policy_class": "CFA",
+      "campaigns": 31,
+      "mean_net_gaap_cny": 44295.411561290304,
+      "mean_recognized_revenue_cny": 139203.46188387097,
+      "mean_sell_through": 0.8761751152073735,
+      "p95_overhang_ratio": 0.18928571428571428,
+      "max_reference_erosion": 0.25016778523489935,
+      "mean_regret_vs_oracle_cny": 25257.234735483882,
+      "p50_macro_decision_latency_us": 770.356000089123,
+      "p95_macro_decision_latency_us": 1329.601050099427,
+      "p99_macro_decision_latency_us": 1974.7791399368034,
+      "max_macro_decision_latency_us": 2504.5490001502912,
+      "p99_micro_checkout_latency_us": 90.64419995638679
+    },
+    {
+      "policy_name": "CaveInventoryVFA",
+      "policy_class": "VFA",
+      "campaigns": 31,
+      "mean_net_gaap_cny": 41556.44336129032,
+      "mean_recognized_revenue_cny": 124952.95803870966,
+      "mean_sell_through": 0.709032258064516,
+      "p95_overhang_ratio": 0.3542857142857143,
+      "max_reference_erosion": 0.27379194630872483,
+      "mean_regret_vs_oracle_cny": 27996.20293548388,
+      "p50_macro_decision_latency_us": 316.74499996370287,
+      "p95_macro_decision_latency_us": 504.1258999426647,
+      "p99_macro_decision_latency_us": 632.756719974169,
+      "max_macro_decision_latency_us": 1646.8800001803174,
+      "p99_micro_checkout_latency_us": 90.64419995638679
+    },
+    {
+      "policy_name": "RollingHorizonDLA",
+      "policy_class": "DLA",
+      "campaigns": 31,
+      "mean_net_gaap_cny": 56042.50435483871,
+      "mean_recognized_revenue_cny": 146507.4812903226,
+      "mean_sell_through": 0.821336405529954,
+      "p95_overhang_ratio": 0.28821428571428576,
+      "max_reference_erosion": 0.21674496644295302,
+      "mean_regret_vs_oracle_cny": 13510.141941935492,
+      "p50_macro_decision_latency_us": 30217.491500025062,
+      "p95_macro_decision_latency_us": 50256.067449981856,
+      "p99_macro_decision_latency_us": 73051.88736001602,
+      "max_macro_decision_latency_us": 130268.07799997187,
+      "p99_micro_checkout_latency_us": 90.64419995638679
+    }
+  ],
+  "gate_d30": {
+    "dataset_label": "EMPIRICAL_OPEN_BENCHMARK_JD_MSOM_2020_FRN50K",
+    "is_synthetic_data": false,
+    "is_open_benchmark": true,
+    "campaigns_evaluated": 31,
+    "sell_through_efficiency": 0.821336405529954,
+    "overhang_ratio_p95": 0.28821428571428576,
+    "max_reference_price_erosion": 0.21674496644295302,
+    "p99_micro_checkout_latency_us": 90.64419995638679,
+    "empirical_benchmark_certified": false,
+    "production_capitalization_unlocked": false,
+    "blocking_reasons": [
+      "Non-live empirical benchmark 'EMPIRICAL_OPEN_BENCHMARK_JD_MSOM_2020_FRN50K': unlocks open-benchmark certification only; live 2026+ merchant stream with competitor scrapes required for production capitalization.",
+      "Stage 2 simulator parity check flagged mismatch (EXOGENOUS_W_OR_POLICY_ENCODING_MISMATCH); resolve regime gap before live deployment.",
+      "Sell-through 0.8213 < 0.96 target.",
+      "p95 overhang 0.2882 > 0.04 ceiling.",
+      "Reference erosion 0.2167 > 0.18 ceiling."
+    ]
+  },
+  "decision_factory": {
+    "framing_is_valid": true,
+    "framing_failures": [],
+    "train_scenario_digest": "72016ddf8826d4f6",
+    "held_out_scenario_digest": "286a63296cdb100c",
+    "train_campaigns": 10,
+    "held_out_campaigns": 31,
+    "tuned_cfa_theta": [
+      0.15,
+      0.4,
+      0.25
+    ],
+    "tuned_dla_theta_buffer": 0.85,
+    "dla_untuned_mean_profit_cny": 11036.833251612905,
+    "dla_tuned_mean_profit_cny": 56042.50435483871,
+    "dla_tuning_gain_cny": 45005.6711032258,
+    "parity": {
+      "verdict": "EXOGENOUS_W_OR_POLICY_ENCODING_MISMATCH",
+      "stage1_passed": true,
+      "stage1_max_abs_state_error": 0.0,
+      "stage1_relative_total_cost_error": 0.0,
+      "stage2_passed": false,
+      "stage2_empirical_pit_quantile": 0.0,
+      "stage2_planner_override_rate": 0.0,
+      "parity_mode": "EMPIRICAL_JD_31DAY_REVENUE",
+      "historical_reference_value": 142898.0,
+      "simulated_mean_value": 118872.62096774194,
+      "stage1_mode": "DETERMINISTIC_TRANSITION_REPLAY_CHECK"
+    },
+    "paired_vs_pfa": [
+      {
+        "candidate_id": "ParametricMarkupCFA",
+        "baseline_id": "StaticMarkdownPFA",
+        "n_paths": 31,
+        "candidate_mean_profit_cny": 44295.411561290304,
+        "baseline_mean_profit_cny": 12513.794516129034,
+        "mean_net_gaap_gain_cny": 31781.617045161285,
+        "paired_se_cny": 514.00422607019,
+        "independent_se_cny": 629.850306510473,
+        "profit_ci_low_cny": 30731.8803718357,
+        "profit_ci_high_cny": 32831.35371848687,
+        "relative_gain_pct": 253.972661962748,
+        "tail_p05_profit_cny": 39168.600799999986,
+        "tail_cvar05_net_gaap_cny": 38491.15689999999,
+        "statistically_beats_baseline": true
+      },
+      {
+        "candidate_id": "CaveInventoryVFA",
+        "baseline_id": "StaticMarkdownPFA",
+        "n_paths": 31,
+        "candidate_mean_profit_cny": 41556.44336129032,
+        "baseline_mean_profit_cny": 12513.794516129034,
+        "mean_net_gaap_gain_cny": 29042.64884516129,
+        "paired_se_cny": 809.6489108492307,
+        "independent_se_cny": 920.5852627050581,
+        "profit_ci_low_cny": 27389.12517525961,
+        "profit_ci_high_cny": 30696.172515062968,
+        "relative_gain_pct": 232.08507066124676,
+        "tail_p05_profit_cny": 34729.532300000006,
+        "tail_cvar05_net_gaap_cny": 34266.017900000006,
+        "statistically_beats_baseline": true
+      },
+      {
+        "candidate_id": "RollingHorizonDLA",
+        "baseline_id": "StaticMarkdownPFA",
+        "n_paths": 31,
+        "candidate_mean_profit_cny": 56042.50435483871,
+        "baseline_mean_profit_cny": 12513.794516129034,
+        "mean_net_gaap_gain_cny": 43528.70983870966,
+        "paired_se_cny": 1447.5733060974023,
+        "independent_se_cny": 1553.370273640596,
+        "profit_ci_low_cny": 40572.37074719002,
+        "profit_ci_high_cny": 46485.048930229306,
+        "relative_gain_pct": 347.8458095392688,
+        "tail_p05_profit_cny": 44533.7279,
+        "tail_cvar05_net_gaap_cny": 43244.4525,
+        "statistically_beats_baseline": true
+      }
+    ],
+    "complexity_verdict_promoted": true,
+    "complexity_verdict_rationale": "Promoted: conservative CI savings 22.03% >= required 0.50% over tuned CFA.",
+    "evpi_remaining_cny": 13510.141941935486,
+    "evpi_reachable_gap_cny": 57038.851780645164,
+    "share_of_reachable_gap_closed": 0.7631414111579321,
+    "stress_matrix": {
+      "worlds": [
+        "as_modeled",
+        "elasticity_minus_25pct",
+        "rival_crash_35pct",
+        "carrier_outage_20pct",
+        "no_frn50k_transfer_flat_diurnal"
+      ],
+      "policies": [
+        "StaticMarkdownPFA",
+        "ParametricMarkupCFA",
+        "CaveInventoryVFA",
+        "RollingHorizonDLA"
+      ],
+      "world_policy_profits_cny": {
+        "as_modeled": {
+          "StaticMarkdownPFA": 13144.473400000004,
+          "ParametricMarkupCFA": 46685.43006666666,
+          "CaveInventoryVFA": 44538.313200000004,
+          "RollingHorizonDLA": 61308.854199999994
+        },
+        "elasticity_minus_25pct": {
+          "StaticMarkdownPFA": 12413.223133333342,
+          "ParametricMarkupCFA": 53400.67346666667,
+          "CaveInventoryVFA": 44828.7872,
+          "RollingHorizonDLA": 59861.88266666667
+        },
+        "rival_crash_35pct": {
+          "StaticMarkdownPFA": 12352.444533333333,
+          "ParametricMarkupCFA": 41212.755600000004,
+          "CaveInventoryVFA": 37275.473600000005,
+          "RollingHorizonDLA": 47044.81633333334
+        },
+        "carrier_outage_20pct": {
+          "StaticMarkdownPFA": 11916.448000000006,
+          "ParametricMarkupCFA": 42397.54093333334,
+          "CaveInventoryVFA": 38004.29453333334,
+          "RollingHorizonDLA": 49301.65593333333
+        },
+        "no_frn50k_transfer_flat_diurnal": {
+          "StaticMarkdownPFA": 41111.576,
+          "ParametricMarkupCFA": 47851.92013333333,
+          "CaveInventoryVFA": 45829.724933333346,
+          "RollingHorizonDLA": 59679.80820000001
+        }
+      },
+      "relative_regret_pct": {
+        "as_modeled": {
+          "StaticMarkdownPFA": 82.17792735349909,
+          "ParametricMarkupCFA": 36.70106813246157,
+          "CaveInventoryVFA": 39.61225914132014,
+          "RollingHorizonDLA": 16.873744563541624
+        },
+        "elasticity_minus_25pct": {
+          "StaticMarkdownPFA": 82.92787448514706,
+          "ParametricMarkupCFA": 26.557108479544397,
+          "CaveInventoryVFA": 38.34617540210769,
+          "RollingHorizonDLA": 17.670893090092854
+        },
+        "rival_crash_35pct": {
+          "StaticMarkdownPFA": 80.51223751260957,
+          "ParametricMarkupCFA": 34.98093511641624,
+          "CaveInventoryVFA": 41.192565231801346,
+          "RollingHorizonDLA": 25.78001832002514
+        },
+        "carrier_outage_20pct": {
+          "StaticMarkdownPFA": 83.84295852093621,
+          "ParametricMarkupCFA": 42.51484775747176,
+          "CaveInventoryVFA": 48.47147714171005,
+          "RollingHorizonDLA": 33.15383074709868
+        },
+        "no_frn50k_transfer_flat_diurnal": {
+          "StaticMarkdownPFA": 44.74459914013582,
+          "ParametricMarkupCFA": 35.68534008811682,
+          "CaveInventoryVFA": 38.403241401189625,
+          "RollingHorizonDLA": 19.788243454086754
+        }
+      },
+      "winner_by_world": {
+        "as_modeled": "RollingHorizonDLA",
+        "elasticity_minus_25pct": "RollingHorizonDLA",
+        "rival_crash_35pct": "RollingHorizonDLA",
+        "carrier_outage_20pct": "RollingHorizonDLA",
+        "no_frn50k_transfer_flat_diurnal": "RollingHorizonDLA"
+      },
+      "has_ranking_flip": false,
+      "minimax_regret_policy": "RollingHorizonDLA",
+      "max_regret_by_policy_pct": {
+        "StaticMarkdownPFA": 83.84295852093621,
+        "ParametricMarkupCFA": 42.51484775747176,
+        "CaveInventoryVFA": 48.47147714171005,
+        "RollingHorizonDLA": 33.15383074709868
+      }
+    },
+    "lineage_records": [
+      {
+        "run_index": 1,
+        "candidate_id": "CFA_(0.15, 0.4, 0.25)",
+        "policy_class": "CFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "d9e77d67f1c614e7",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -45272.62968,
+        "mean_paired_delta": -32371.15735999999,
+        "ci_low": -34300.93006179205,
+        "ci_high": -30441.384658207928,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 2,
+        "candidate_id": "CFA_(0.45, 0.15, 0.4)",
+        "policy_class": "CFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "c5bb8445fb87f60c",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -45177.83869999999,
+        "mean_paired_delta": -32276.366379999992,
+        "ci_low": -34219.82215858054,
+        "ci_high": -30332.910601419448,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 3,
+        "candidate_id": "CFA_(0.45, 0.15, 0.4)",
+        "policy_class": "CFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "c5bb8445fb87f60c",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -45177.83869999999,
+        "mean_paired_delta": -32276.366379999992,
+        "ci_low": -34219.82215858054,
+        "ci_high": -30332.910601419448,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 4,
+        "candidate_id": "CFA_(0.15, 0.4, 0.25)",
+        "policy_class": "CFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "d9e77d67f1c614e7",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -45272.62968,
+        "mean_paired_delta": -32371.15735999999,
+        "ci_low": -34300.93006179205,
+        "ci_high": -30441.384658207928,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 5,
+        "candidate_id": "VFA_s0.75_r0.25",
+        "policy_class": "VFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "adfd74b84c044102",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -34275.996620000005,
+        "mean_paired_delta": -21374.524299999994,
+        "ci_low": -24138.25483850528,
+        "ci_high": -18610.793761494708,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 6,
+        "candidate_id": "VFA_s1.0_r0.35",
+        "policy_class": "VFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "ca85de64554cbea3",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -37859.879960000006,
+        "mean_paired_delta": -24958.407639999998,
+        "ci_low": -28056.88735427424,
+        "ci_high": -21859.927925725755,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 7,
+        "candidate_id": "VFA_s1.3_r0.4",
+        "policy_class": "VFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "d1c7df2fefc8228e",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -41932.91412000001,
+        "mean_paired_delta": -29031.441799999993,
+        "ci_low": -32489.434495982525,
+        "ci_high": -25573.44910401746,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 8,
+        "candidate_id": "VFA_s1.6_r0.5",
+        "policy_class": "VFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "617ec2465bcc0718",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -42501.55928,
+        "mean_paired_delta": -29600.086959999993,
+        "ci_low": -32539.22079853358,
+        "ci_high": -26660.953121466406,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 9,
+        "candidate_id": "DLA_buf_0.0",
+        "policy_class": "DLA",
+        "proposer_type": "human",
+        "code_or_param_digest": "352bdb9d92120ca0",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -11371.950920000003,
+        "mean_paired_delta": 1529.5214000000044,
+        "ci_low": 469.84564351596396,
+        "ci_high": 2589.197156484045,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 10,
+        "candidate_id": "DLA_buf_0.45",
+        "policy_class": "DLA",
+        "proposer_type": "human",
+        "code_or_param_digest": "1b81bc686c1f29b0",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -56608.40694,
+        "mean_paired_delta": -43706.93461999999,
+        "ci_low": -48287.51778441212,
+        "ci_high": -39126.351455587865,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 11,
+        "candidate_id": "DLA_buf_0.85",
+        "policy_class": "DLA",
+        "proposer_type": "human",
+        "code_or_param_digest": "5d5c5a8aa50ee671",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -57380.12446,
+        "mean_paired_delta": -44478.65214,
+        "ci_low": -50207.56822834261,
+        "ci_high": -38749.73605165739,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 12,
+        "candidate_id": "DLA_buf_1.25",
+        "policy_class": "DLA",
+        "proposer_type": "human",
+        "code_or_param_digest": "6e568f9f9fdea04a",
+        "scenario_set_digest": "72016ddf8826d4f6",
+        "split": "train",
+        "mean_cost": -56984.29346,
+        "mean_paired_delta": -44082.82114,
+        "ci_low": -49947.47772535457,
+        "ci_high": -38218.16455464543,
+        "sealed_from_search": false
+      },
+      {
+        "run_index": 13,
+        "candidate_id": "ParametricMarkupCFA",
+        "policy_class": "CFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "08b6dfadc4cd8c57",
+        "scenario_set_digest": "286a63296cdb100c",
+        "split": "held_out",
+        "mean_cost": -44295.411561290304,
+        "mean_paired_delta": -31781.617045161285,
+        "ci_low": -32831.35371848687,
+        "ci_high": -30731.8803718357,
+        "sealed_from_search": true
+      },
+      {
+        "run_index": 14,
+        "candidate_id": "CaveInventoryVFA",
+        "policy_class": "VFA",
+        "proposer_type": "human",
+        "code_or_param_digest": "80dbde89788ea6e2",
+        "scenario_set_digest": "286a63296cdb100c",
+        "split": "held_out",
+        "mean_cost": -41556.44336129032,
+        "mean_paired_delta": -29042.64884516129,
+        "ci_low": -30696.172515062968,
+        "ci_high": -27389.12517525961,
+        "sealed_from_search": true
+      },
+      {
+        "run_index": 15,
+        "candidate_id": "RollingHorizonDLA",
+        "policy_class": "DLA",
+        "proposer_type": "human",
+        "code_or_param_digest": "6cf82643bcbb751a",
+        "scenario_set_digest": "286a63296cdb100c",
+        "split": "held_out",
+        "mean_cost": -56042.50435483871,
+        "mean_paired_delta": -43528.70983870966,
+        "ci_low": -46485.048930229306,
+        "ci_high": -40572.37074719002,
+        "sealed_from_search": true
+      },
+      {
+        "run_index": 16,
+        "candidate_id": "RollingHorizonDLA_Untuned",
+        "policy_class": "DLA",
+        "proposer_type": "human",
+        "code_or_param_digest": "9ec5afdb14bc1268",
+        "scenario_set_digest": "286a63296cdb100c",
+        "split": "held_out",
+        "mean_cost": -11036.833251612905,
+        "mean_paired_delta": 1476.9612645161317,
+        "ci_low": 1042.8447525822294,
+        "ci_high": 1911.077776450034,
+        "sealed_from_search": true
+      }
+    ],
+    "tuned_vfa_params": [
+      1.6,
+      0.5
+    ],
+    "dla_policy_taxonomy_note": "Untuned RollingHorizonDLA (theta_buffer=0.0) is a pure myopic certainty-equivalent LP lookahead (Powell Class 4 DLA). When theta_buffer > 0.0, the tuned model operates as a RecedingHorizonLP_CFA hybrid (theta_buffer*=0.85) adding continuation-value and reference-erosion parameterization (DeJans Jr., 2025).",
+    "complexity_baseline_name": "ParametricMarkupCFA",
+    "parity_evaluated_before_tuning": true
+  }
+}
